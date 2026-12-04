@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens de Idexatools.
+ * Paleta base tomada de la guía de navegación de IDEXA facilitada por el usuario
+ * (morado #9850A8, lavanda #D0ACD6, amarillo #F4B030, gris pizarra #3F4E5B, rojo #E23350).
+ * Su aplicación a Idexatools es PROVISIONAL y está pendiente de validación de marca.
+ */
+:root {
+  --brand-purple: #9850a8;
+  --brand-lavender: #d0acd6;
+  --brand-yellow: #f4b030;
+  --brand-slate: #3f4e5b;
+  --brand-red: #e23350;
+
+  --background: #fbfafc;
+  --surface: #ffffff;
+  --surface-2: #f5f3f7;
+  --foreground: #1d1a22;
+  --muted-foreground: #5f5a68;
+  --subtle-foreground: #8a8592;
+  --border: #e7e3ec;
+  --border-strong: #d6d0de;
+
+  --primary: #8a449a;
+  --primary-hover: #7a3b89;
+  --primary-foreground: #ffffff;
+  --primary-soft: #f4ebf6;
+  --primary-soft-foreground: #6e357c;
+
+  --accent: #f4b030;
+  --accent-soft: #fdf3dd;
+  --accent-soft-foreground: #7a5208;
+
+  --success: #17704a;
+  --success-soft: #e5f5ed;
+  --warning-soft: #fdf3dd;
+  --warning-foreground: #7a5208;
+  --destructive: #c8243f;
+  --destructive-soft: #fde8ec;
+
+  --ring: #9850a8;
+  --shadow-color: 270 20% 20%;
+}
+
+.dark {
+  --background: #121016;
+  --surface: #19161e;
+  --surface-2: #211d27;
+  --foreground: #f1edf4;
+  --muted-foreground: #aaa3b3;
+  --subtle-foreground: #7f7889;
+  --border: #2b2632;
+  --border-strong: #3a3443;
+
+  --primary: #c38ad0;
+  --primary-hover: #d0a1db;
+  --primary-foreground: #1b0f1f;
+  --primary-soft: #2c2033;
+  --primary-soft-foreground: #e2c4e8;
+
+  --accent: #f4b030;
+  --accent-soft: #33280f;
+  --accent-soft-foreground: #f6cd7a;
+
+  --success: #4cc48c;
+  --success-soft: #142a20;
+  --warning-soft: #33280f;
+  --warning-foreground: #f6cd7a;
+  --destructive: #f0687f;
+  --destructive-soft: #3a1820;
+
+  --ring: #c38ad0;
+  --shadow-color: 270 40% 2%;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-ring: var(--ring);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-yellow: var(--brand-yellow);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --shadow-xs: 0 1px 2px hsl(var(--shadow-color) / 0.06);
+  --shadow-sm: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 1px 3px hsl(var(--shadow-color) / 0.08);
+  --shadow-md:
+    0 2px 4px hsl(var(--shadow-color) / 0.05), 0 8px 20px -6px hsl(var(--shadow-color) / 0.14);
+  --shadow-lg:
+    0 4px 8px hsl(var(--shadow-color) / 0.06), 0 24px 48px -12px hsl(var(--shadow-color) / 0.25);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-scale-in: scale-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand-purple) 25%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

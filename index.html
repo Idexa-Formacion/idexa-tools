@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Idexatools — Herramientas online útiles, rápidas y privadas</title>
+    <meta
+      name="description"
+      content="Idexatools by IDEXA Formación: herramientas online para trabajar con imágenes, PDF, datos, texto y más, procesadas en tu navegador."
+    />
+    <link rel="canonical" href="https://tools.idexaformacion.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121016" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Idexatools" />
+    <meta
+      property="og:title"
+      content="Idexatools — Herramientas online útiles, rápidas y privadas"
+    />
+    <meta
+      property="og:description"
+      content="Herramientas online útiles, rápidas y privadas. Todo desde tu navegador."
+    />
+    <meta property="og:url" content="https://tools.idexaformacion.com/" />
+    <meta property="og:locale" content="es_ES" />
+    <script>
+      // Aplica el tema antes del primer pintado para evitar parpadeos.
+      ;(function () {
+        try {
+          var raw = localStorage.getItem('idexatools:settings')
+          var pref = raw ? JSON.parse(raw).state.theme : 'system'
+          var dark =
+            pref === 'dark' ||
+            (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (e) {}
+        document.documentElement.classList.remove('no-js')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript
+      >Idexatools necesita JavaScript para funcionar: todas las herramientas se ejecutan en tu
+      navegador.</noscript
+    >
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
