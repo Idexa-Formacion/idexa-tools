@@ -47,7 +47,23 @@ export const toolImplementations: Readonly<Record<string, ToolLoader>> = {
   'box-shadow-generator': () => import('@/tools/box-shadow-generator'),
   'border-radius-generator': () => import('@/tools/border-radius-generator'),
   'contrast-checker': () => import('@/tools/contrast-checker'),
-  'typography-scale-generator': () => import('@/tools/typography-scale-generator'),
+  'typography-scale-generator': () => import('@/tools/typography-scale-generator'), // Fase 4
+  'image-compressor': () => import('@/tools/image-compressor'),
+  'image-converter': () => import('@/tools/image-converter'),
+  'image-resizer': () => import('@/tools/image-resizer'),
+  'image-cropper': () => import('@/tools/image-cropper'),
+  'image-rotator': () => import('@/tools/image-rotator'),
+  'image-optimizer': () => import('@/tools/image-optimizer'),
+  'image-metadata-viewer': () => import('@/tools/image-metadata-viewer'),
+  'exif-remover': () => import('@/tools/exif-remover'),
+  'zip-creator': () => import('@/tools/zip-creator'),
+  'zip-extractor': () => import('@/tools/zip-extractor'),
+  'file-inspector': () => import('@/tools/file-inspector'),
+  'file-metadata-viewer': () => import('@/tools/file-metadata-viewer'),
+  'social-image-maker': () => import('@/tools/social-image-maker'),
+  'instagram-image-resizer': () => import('@/tools/instagram-image-resizer'),
+  'linkedin-image-resizer': () => import('@/tools/linkedin-image-resizer'),
+  'youtube-thumbnail-generator': () => import('@/tools/youtube-thumbnail-generator'),
 }
 
 export function getToolLoader(id: string): ToolLoader | undefined {

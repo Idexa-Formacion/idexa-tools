@@ -24,7 +24,12 @@ describe('aleatoriedad', () => {
 })
 
 describe('contraseñas', () => {
-  const opts = { length: 24, sets: { lower: true, upper: true, digits: true, symbols: true }, excludeAmbiguous: true, requireEach: true }
+  const opts = {
+    length: 24,
+    sets: { lower: true, upper: true, digits: true, symbols: true },
+    excludeAmbiguous: true,
+    requireEach: true,
+  }
   it('respeta longitud, conjuntos y exclusiones', () => {
     for (let i = 0; i < 200; i++) {
       const p = generatePassword(opts)
@@ -37,10 +42,20 @@ describe('contraseñas', () => {
     }
   })
   it('solo usa el conjunto elegido y calcula la entropía', () => {
-    const digits = { ...opts, sets: { lower: false, upper: false, digits: true, symbols: false }, excludeAmbiguous: false, length: 10 }
+    const digits = {
+      ...opts,
+      sets: { lower: false, upper: false, digits: true, symbols: false },
+      excludeAmbiguous: false,
+      length: 10,
+    }
     expect(generatePassword(digits)).toMatch(/^\d{10}$/)
     expect(passwordEntropy(digits)).toBeCloseTo(10 * Math.log2(10))
-    expect(() => generatePassword({ ...opts, sets: { lower: false, upper: false, digits: false, symbols: false } })).toThrow()
+    expect(() =>
+      generatePassword({
+        ...opts,
+        sets: { lower: false, upper: false, digits: false, symbols: false },
+      }),
+    ).toThrow()
     expect(SETS.lower).toHaveLength(26)
   })
   it('valora la fuerza', () => {
@@ -54,15 +69,35 @@ describe('contraseñas', () => {
 
 describe('frases de paso', () => {
   it('usa palabras de la lista y el separador', () => {
-    const p = generatePassphrase(spanish, { words: 6, separator: '-', capitalize: false, stripAccents: false, addNumber: false })
+    const p = generatePassphrase(spanish, {
+      words: 6,
+      separator: '-',
+      capitalize: false,
+      stripAccents: false,
+      addNumber: false,
+    })
     const words = p.split('-')
     expect(words).toHaveLength(6)
     for (const w of words) expect(spanish).toContain(w)
     expect(spanish).toHaveLength(2048)
-    expect(passphraseEntropy(2048, { words: 6, separator: '-', capitalize: false, stripAccents: false, addNumber: false })).toBe(66)
+    expect(
+      passphraseEntropy(2048, {
+        words: 6,
+        separator: '-',
+        capitalize: false,
+        stripAccents: false,
+        addNumber: false,
+      }),
+    ).toBe(66)
   })
   it('quita tildes, capitaliza y añade número', () => {
-    const p = generatePassphrase(['ábaco'], { words: 2, separator: ' ', capitalize: true, stripAccents: true, addNumber: true })
+    const p = generatePassphrase(['ábaco'], {
+      words: 2,
+      separator: ' ',
+      capitalize: true,
+      stripAccents: true,
+      addNumber: true,
+    })
     expect(p).toMatch(/^(\d\d )?Abaco (\d\d )?Abaco( \d\d)?$/)
     expect(p.match(/\d\d/g)).toHaveLength(1)
   })
@@ -92,9 +127,12 @@ describe('redacción de datos', () => {
     expect(luhn('4111 1111 1111 1112')).toBe(false)
   })
   it('sustituye datos sensibles y cuenta por tipo', () => {
-    const text = 'Ana (ana@idexa.es, 600 123 456) DNI 12345678Z, IBAN ES91 2100 0418 4502 0005 1332, tarjeta 4111 1111 1111 1111. Pedido 12345678A.'
+    const text =
+      'Ana (ana@idexa.es, 600 123 456) DNI 12345678Z, IBAN ES91 2100 0418 4502 0005 1332, tarjeta 4111 1111 1111 1111. Pedido 12345678A.'
     const r = redact(text, ['email', 'phone', 'dni', 'iban', 'card'], 'tag')
-    expect(r.output).toBe('Ana ([EMAIL], [PHONE]) DNI [DNI], IBAN [IBAN], tarjeta [CARD]. Pedido 12345678A.')
+    expect(r.output).toBe(
+      'Ana ([EMAIL], [PHONE]) DNI [DNI], IBAN [IBAN], tarjeta [CARD]. Pedido 12345678A.',
+    )
     expect(r.counts).toMatchObject({ email: 1, phone: 1, dni: 1, iban: 1, card: 1 })
     expect(redact('ana@idexa.es', ['email'], 'partial').output).toBe('***@idexa.es')
     expect(redact('4111 1111 1111 1111', ['card'], 'partial').output).toBe('****1111')

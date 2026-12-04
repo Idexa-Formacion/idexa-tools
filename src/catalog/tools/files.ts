@@ -4,6 +4,7 @@ import { defineTools } from '../define'
 export const fileTools = defineTools([
   {
     id: 'zip-creator',
+    status: 'TESTED',
     slug: 'zip-creator',
     name: 'Crear ZIP',
     englishName: 'ZIP Creator',
@@ -19,6 +20,7 @@ export const fileTools = defineTools([
   },
   {
     id: 'zip-extractor',
+    status: 'TESTED',
     slug: 'zip-extractor',
     name: 'Extraer ZIP',
     englishName: 'ZIP Extractor',
@@ -33,6 +35,7 @@ export const fileTools = defineTools([
   },
   {
     id: 'file-inspector',
+    status: 'TESTED',
     slug: 'file-inspector',
     name: 'Inspector de archivos',
     englishName: 'File Inspector',
@@ -64,6 +67,7 @@ export const fileTools = defineTools([
   },
   {
     id: 'file-metadata-viewer',
+    status: 'TESTED',
     slug: 'file-metadata-viewer',
     name: 'Metadatos de archivo',
     englishName: 'File Metadata Viewer',

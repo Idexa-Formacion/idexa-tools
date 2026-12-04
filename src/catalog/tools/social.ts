@@ -4,6 +4,7 @@ import { defineTools } from '../define'
 export const socialTools = defineTools([
   {
     id: 'social-image-maker',
+    status: 'TESTED',
     slug: 'social-image-maker',
     name: 'Creador de imágenes sociales',
     englishName: 'Social Image Maker',
@@ -17,6 +18,7 @@ export const socialTools = defineTools([
   },
   {
     id: 'instagram-image-resizer',
+    status: 'TESTED',
     slug: 'instagram-image-resizer',
     name: 'Imágenes para Instagram',
     englishName: 'Instagram Image Resizer',
@@ -30,6 +32,7 @@ export const socialTools = defineTools([
   },
   {
     id: 'linkedin-image-resizer',
+    status: 'TESTED',
     slug: 'linkedin-image-resizer',
     name: 'Imágenes para LinkedIn',
     englishName: 'LinkedIn Image Resizer',
@@ -43,6 +46,7 @@ export const socialTools = defineTools([
   },
   {
     id: 'youtube-thumbnail-generator',
+    status: 'TESTED',
     slug: 'youtube-thumbnail-generator',
     name: 'Miniaturas para YouTube',
     englishName: 'YouTube Thumbnail Generator',

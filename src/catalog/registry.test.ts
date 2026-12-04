@@ -63,7 +63,10 @@ describe('catálogo', () => {
   })
 
   it('lista primero las herramientas disponibles dentro de cada categoría', () => {
-    const list = getToolsByCategory('files')
-    expect(list[0]?.id).toBe('file-type-detector')
+    for (const c of categories) {
+      const flags = getToolsByCategory(c.id).map(isRunnable)
+      const firstPlanned = flags.indexOf(false)
+      if (firstPlanned >= 0) expect(flags.slice(firstPlanned)).not.toContain(true)
+    }
   })
 })

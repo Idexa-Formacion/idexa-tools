@@ -15,7 +15,9 @@ describe('interacción real con herramientas', () => {
     await user.type(await screen.findByLabelText('Texto'), 'Uno dos tres. Cuatro')
     expect(screen.getByTestId('stat-Palabras')).toHaveTextContent('4')
     expect(screen.getByTestId('stat-Frases')).toHaveTextContent('2')
-    expect(useHistory.getState().entries).toEqual([expect.objectContaining({ toolId: 'word-counter', count: 1 })])
+    expect(useHistory.getState().entries).toEqual([
+      expect.objectContaining({ toolId: 'word-counter', count: 1 }),
+    ])
   })
 
   it('eliminar duplicados produce la salida esperada', async () => {
@@ -26,7 +28,10 @@ describe('interacción real con herramientas', () => {
 
   it('el probador de regex resalta coincidencias', async () => {
     renderApp('/tools/regex-tester')
-    await waitFor(() => expect(screen.getByTestId('match-count')).toHaveTextContent('2 coincidencias'), { timeout: 3000 })
+    await waitFor(
+      () => expect(screen.getByTestId('match-count')).toHaveTextContent('2 coincidencias'),
+      { timeout: 3000 },
+    )
   })
 
   it('la calculadora evalúa con Enter', async () => {
@@ -60,7 +65,8 @@ describe('interacción real con herramientas', () => {
 
   it('el decodificador JWT muestra el payload', async () => {
     renderApp('/tools/jwt-decoder')
-    const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
+    const token =
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'
     fireEvent.change(await screen.findByLabelText('Token JWT'), { target: { value: token } })
     expect(await screen.findByTestId('jwt-payload')).toHaveTextContent('"name": "John Doe"')
     const user = userEvent.setup()
@@ -71,7 +77,9 @@ describe('interacción real con herramientas', () => {
 
   it('el redactor oculta datos', async () => {
     renderApp('/tools/text-redactor')
-    fireEvent.change(await screen.findByLabelText('Texto con datos personales'), { target: { value: 'Escribe a ana@idexa.es' } })
+    fireEvent.change(await screen.findByLabelText('Texto con datos personales'), {
+      target: { value: 'Escribe a ana@idexa.es' },
+    })
     expect(output().value).toBe('Escribe a [EMAIL]')
   })
 
@@ -84,13 +92,22 @@ describe('interacción real con herramientas', () => {
   it('carga un archivo de texto en el formateador SQL', async () => {
     const user = userEvent.setup()
     renderApp('/tools/sql-formatter')
-    await user.upload(await screen.findByTestId('text-file-input'), new File(['select 1'], 'q.sql', { type: 'text/plain' }))
+    await user.upload(
+      await screen.findByTestId('text-file-input'),
+      new File(['select 1'], 'q.sql', { type: 'text/plain' }),
+    )
     await waitFor(() => expect(output().value).toBe('SELECT\n  1'))
   })
 
   it('los archivos de Universal Drop llegan a una herramienta de texto', async () => {
     const { useFileHandoff } = await import('@/features/drop/store')
-    act(() => useFileHandoff.getState().handOff('word-counter', [new File(['hola mundo bonito'], 'a.txt', { type: 'text/plain' })]))
+    act(() =>
+      useFileHandoff
+        .getState()
+        .handOff('word-counter', [
+          new File(['hola mundo bonito'], 'a.txt', { type: 'text/plain' }),
+        ]),
+    )
     renderApp('/tools/word-counter')
     await waitFor(() => expect(screen.getByTestId('stat-Palabras')).toHaveTextContent('3'))
   })

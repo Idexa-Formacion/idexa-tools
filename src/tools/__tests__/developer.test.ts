@@ -65,11 +65,16 @@ describe('codificadores', () => {
     expect(encodeUrl('https://x.es/a b?q=ñ', 'full')).toBe('https://x.es/a%20b?q=%C3%B1')
     expect(decodeUrl('a+b%20c', true)).toBe('a b c')
     expect(() => decodeUrl('%E0%A4%A', false)).toThrow()
-    expect(parseUrl('https://x.es/p?a=1&b=dos#f')?.params).toEqual([['a', '1'], ['b', 'dos']])
+    expect(parseUrl('https://x.es/p?a=1&b=dos#f')?.params).toEqual([
+      ['a', '1'],
+      ['b', 'dos'],
+    ])
     expect(parseUrl('no es url')).toBeNull()
   })
   it('HTML', () => {
-    expect(encodeHtml('<a href="x">Tom & Jerry\'s</a>', false)).toBe('&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;')
+    expect(encodeHtml('<a href="x">Tom & Jerry\'s</a>', false)).toBe(
+      '&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;',
+    )
     expect(encodeHtml('café €', true)).toBe('caf&#xE9; &#x20AC;')
     expect(decodeHtml('&lt;b&gt; &amp; &euro; &#xE9; &aacute;')).toBe('<b> & € é á')
     expect(decodeHtml('</textarea><script>x</script>')).toBe('</textarea><script>x</script>')
@@ -78,7 +83,9 @@ describe('codificadores', () => {
 
 describe('hash', () => {
   it('calcula SHA conocidos', async () => {
-    expect(await digest('SHA-256', utf8Encode('abc') as BufferSource)).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')
+    expect(await digest('SHA-256', utf8Encode('abc') as BufferSource)).toBe(
+      'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+    )
     const all = await digestAll(utf8Encode('') as BufferSource)
     expect(all['SHA-1']).toBe('da39a3ee5e6b4b0d3255bfef95601890afd80709')
     expect(all['SHA-512']).toHaveLength(128)
@@ -95,7 +102,9 @@ describe('UUID', () => {
     expect(v7.startsWith('018bcfe5-6800')).toBe(true)
     expect(new Set(Array.from({ length: 500 }, uuidV4)).size).toBe(500)
     expect(uuidV7(2) > uuidV7(1)).toBe(true)
-    expect(formatUuid('abcd-ef', { uppercase: true, hyphens: false, braces: true })).toBe('{ABCDEF}')
+    expect(formatUuid('abcd-ef', { uppercase: true, hyphens: false, braces: true })).toBe(
+      '{ABCDEF}',
+    )
   })
 })
 
@@ -113,7 +122,9 @@ describe('timestamp', () => {
 
 describe('formateadores', () => {
   it('SQL', () => {
-    expect(formatSql('select a,b from t where x=1', 'sql', 'upper', 2)).toBe('SELECT\n  a,\n  b\nFROM\n  t\nWHERE\n  x = 1')
+    expect(formatSql('select a,b from t where x=1', 'sql', 'upper', 2)).toBe(
+      'SELECT\n  a,\n  b\nFROM\n  t\nWHERE\n  x = 1',
+    )
   })
   it('YAML', () => {
     const r = formatYaml('a:   1\nb: [x, y]\n', 2)

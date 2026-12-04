@@ -18,9 +18,9 @@ En la interfaz, `PLANNED` se muestra como «Próximamente», `IN_PROGRESS` como 
 | Estado | Herramientas |
 |---|---|
 | RELEASED | 0 (no hay despliegue) |
-| TESTED | 38 |
+| TESTED | 54 |
 | IMPLEMENTED / IN_PROGRESS | 0 |
-| PLANNED | 44 |
+| PLANNED | 28 |
 | **Total canónico** | **82** (85 propuestas − 3 duplicidades resueltas) |
 
 ### Duplicidades resueltas (herramienta canónica + enlace cruzado)
@@ -43,14 +43,14 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 
 | Categoría | Herramienta | Nombre original | Slug | Fase | Estado |
 |---|---|---|---|---|---|
-| Imágenes | Compresor de imágenes | Image Compressor | `image-compressor` | 4 | PLANNED |
-| Imágenes | Conversor de imágenes | Image Converter | `image-converter` | 4 | PLANNED |
-| Imágenes | Redimensionar imágenes | Image Resizer | `image-resizer` | 4 | PLANNED |
-| Imágenes | Recortar imágenes | Image Cropper | `image-cropper` | 4 | PLANNED |
-| Imágenes | Rotar imágenes | Image Rotator | `image-rotator` | 4 | PLANNED |
-| Imágenes | Optimizador de imágenes | Image Optimizer | `image-optimizer` | 4 | PLANNED |
-| Imágenes | Visor de metadatos de imagen | Image Metadata Viewer | `image-metadata-viewer` | 4 | PLANNED |
-| Imágenes (+ Seguridad) | Eliminar EXIF | EXIF Remover | `exif-remover` | 4 | PLANNED |
+| Imágenes | Compresor de imágenes | Image Compressor | `image-compressor` | 4 | TESTED |
+| Imágenes | Conversor de imágenes | Image Converter | `image-converter` | 4 | TESTED |
+| Imágenes | Redimensionar imágenes | Image Resizer | `image-resizer` | 4 | TESTED |
+| Imágenes | Recortar imágenes | Image Cropper | `image-cropper` | 4 | TESTED |
+| Imágenes | Rotar imágenes | Image Rotator | `image-rotator` | 4 | TESTED |
+| Imágenes | Optimizador de imágenes | Image Optimizer | `image-optimizer` | 4 | TESTED |
+| Imágenes | Visor de metadatos de imagen | Image Metadata Viewer | `image-metadata-viewer` | 4 | TESTED |
+| Imágenes (+ Seguridad) | Eliminar EXIF | EXIF Remover | `exif-remover` | 4 | TESTED |
 | Imágenes (+ PDF) | Imágenes a PDF | Images to PDF | `images-to-pdf` | 5 | PLANNED |
 | PDF | Unir PDF | PDF Merger | `pdf-merger` | 5 | PLANNED |
 | PDF | Dividir PDF | PDF Splitter | `pdf-splitter` | 5 | PLANNED |
@@ -94,11 +94,11 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | Diseño | Generador de border-radius | Border Radius Generator | `border-radius-generator` | 3 | TESTED |
 | Diseño | Comprobador de contraste | Contrast Checker | `contrast-checker` | 3 | TESTED |
 | Diseño | Escala tipográfica | Typography Scale Generator | `typography-scale-generator` | 3 | TESTED |
-| Archivos | Crear ZIP | ZIP Creator | `zip-creator` | 4 | PLANNED |
-| Archivos | Extraer ZIP | ZIP Extractor | `zip-extractor` | 4 | PLANNED |
-| Archivos | Inspector de archivos | File Inspector | `file-inspector` | 4 | PLANNED |
+| Archivos | Crear ZIP | ZIP Creator | `zip-creator` | 4 | TESTED |
+| Archivos | Extraer ZIP | ZIP Extractor | `zip-extractor` | 4 | TESTED |
+| Archivos | Inspector de archivos | File Inspector | `file-inspector` | 4 | TESTED |
 | Archivos | Detector de tipo de archivo | File Type Detector | `file-type-detector` | 2 | TESTED |
-| Archivos | Metadatos de archivo | File Metadata Viewer | `file-metadata-viewer` | 4 | PLANNED |
+| Archivos | Metadatos de archivo | File Metadata Viewer | `file-metadata-viewer` | 4 | TESTED |
 | Utilidades | Calculadora | Calculator | `calculator` | 3 | TESTED |
 | Utilidades | Conversor de unidades | Unit Converter | `unit-converter` | 3 | TESTED |
 | Utilidades | Generador de códigos QR | QR Code Generator | `qr-code-generator` | 3 | TESTED |
@@ -109,10 +109,10 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | Empresa | Informe de gastos | Expense Report Generator | `expense-report-generator` | 6 | PLANNED |
 | Empresa | Calculadora de margen | Profit Margin Calculator | `profit-margin-calculator` | 6 | PLANNED |
 | Empresa | Punto de equilibrio | Break-even Calculator | `break-even-calculator` | 6 | PLANNED |
-| Redes sociales | Creador de imágenes sociales | Social Image Maker | `social-image-maker` | 4 | PLANNED |
-| Redes sociales | Imágenes para Instagram | Instagram Image Resizer | `instagram-image-resizer` | 4 | PLANNED |
-| Redes sociales | Imágenes para LinkedIn | LinkedIn Image Resizer | `linkedin-image-resizer` | 4 | PLANNED |
-| Redes sociales | Miniaturas para YouTube | YouTube Thumbnail Generator | `youtube-thumbnail-generator` | 4 | PLANNED |
+| Redes sociales | Creador de imágenes sociales | Social Image Maker | `social-image-maker` | 4 | TESTED |
+| Redes sociales | Imágenes para Instagram | Instagram Image Resizer | `instagram-image-resizer` | 4 | TESTED |
+| Redes sociales | Imágenes para LinkedIn | LinkedIn Image Resizer | `linkedin-image-resizer` | 4 | TESTED |
+| Redes sociales | Miniaturas para YouTube | YouTube Thumbnail Generator | `youtube-thumbnail-generator` | 4 | TESTED |
 | Redes sociales | Contador para redes sociales | Social Character Counter | `social-character-counter` | 3 | TESTED |
 | Seguridad | Generador de contraseñas | Password Generator | `password-generator` | 3 | TESTED |
 | Seguridad | Generador de frases de paso | Passphrase Generator | `passphrase-generator` | 3 | TESTED |

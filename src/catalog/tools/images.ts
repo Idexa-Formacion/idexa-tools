@@ -16,6 +16,7 @@ const RASTER = ['jpg', 'png', 'webp', 'avif', 'gif'] as const
 export const imageTools = defineTools([
   {
     id: 'image-compressor',
+    status: 'TESTED',
     slug: 'image-compressor',
     name: 'Compresor de imágenes',
     englishName: 'Image Compressor',
@@ -31,6 +32,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'image-converter',
+    status: 'TESTED',
     slug: 'image-converter',
     name: 'Conversor de imágenes',
     englishName: 'Image Converter',
@@ -47,6 +49,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'image-resizer',
+    status: 'TESTED',
     slug: 'image-resizer',
     name: 'Redimensionar imágenes',
     englishName: 'Image Resizer',
@@ -60,6 +63,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'image-cropper',
+    status: 'TESTED',
     slug: 'image-cropper',
     name: 'Recortar imágenes',
     englishName: 'Image Cropper',
@@ -73,6 +77,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'image-rotator',
+    status: 'TESTED',
     slug: 'image-rotator',
     name: 'Rotar imágenes',
     englishName: 'Image Rotator',
@@ -86,6 +91,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'image-optimizer',
+    status: 'TESTED',
     slug: 'image-optimizer',
     name: 'Optimizador de imágenes',
     englishName: 'Image Optimizer',
@@ -99,6 +105,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'image-metadata-viewer',
+    status: 'TESTED',
     slug: 'image-metadata-viewer',
     name: 'Visor de metadatos de imagen',
     englishName: 'Image Metadata Viewer',
@@ -112,6 +119,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'exif-remover',
+    status: 'TESTED',
     slug: 'exif-remover',
     name: 'Eliminar EXIF',
     englishName: 'EXIF Remover',

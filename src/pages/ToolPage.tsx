@@ -174,7 +174,7 @@ export default function ToolPage() {
       {runnable ? (
         <div className="space-y-6">
           <div className="min-w-0">
-            <ToolRunner tool={tool} />
+            <ToolRunner key={tool.id} tool={tool} />
           </div>
           <ToolInfo tool={tool} wide />
         </div>

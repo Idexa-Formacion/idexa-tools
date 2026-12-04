@@ -4,7 +4,16 @@ import { shadowCss } from '../box-shadow-generator/shadow'
 import { gradientCss } from '../gradient-generator/gradient'
 import { palette, toCssVariables } from '../palette-generator/palette'
 import { scaleCss, typeScale } from '../typography-scale-generator/scale'
-import { contrastRatio, formatHsl, formatOklch, hslToRgb, parseColor, rgbToHsl, toHex, wcag } from '../_shared/color'
+import {
+  contrastRatio,
+  formatHsl,
+  formatOklch,
+  hslToRgb,
+  parseColor,
+  rgbToHsl,
+  toHex,
+  wcag,
+} from '../_shared/color'
 
 describe('color', () => {
   it('interpreta HEX, rgb() y hsl()', () => {
@@ -33,11 +42,26 @@ describe('color', () => {
 
 describe('generadores CSS', () => {
   it('degradados', () => {
-    expect(gradientCss('linear', 90, [{ color: '#fff', position: 100 }, { color: '#000', position: 0 }])).toBe('linear-gradient(90deg, #000 0%, #fff 100%)')
-    expect(gradientCss('radial', 0, [{ color: '#000', position: 0 }, { color: '#fff', position: 100 }])).toBe('radial-gradient(circle, #000 0%, #fff 100%)')
+    expect(
+      gradientCss('linear', 90, [
+        { color: '#fff', position: 100 },
+        { color: '#000', position: 0 },
+      ]),
+    ).toBe('linear-gradient(90deg, #000 0%, #fff 100%)')
+    expect(
+      gradientCss('radial', 0, [
+        { color: '#000', position: 0 },
+        { color: '#fff', position: 100 },
+      ]),
+    ).toBe('radial-gradient(circle, #000 0%, #fff 100%)')
   })
   it('sombras', () => {
-    expect(shadowCss([{ x: 0, y: 4, blur: 8, spread: -2, color: '#000000', opacity: 0.25, inset: false }, { x: 1, y: 1, blur: 0, spread: 0, color: '#ffffff', opacity: 1, inset: true }])).toBe('0px 4px 8px -2px rgb(0 0 0 / 0.25), inset 1px 1px 0px 0px rgb(255 255 255 / 1)')
+    expect(
+      shadowCss([
+        { x: 0, y: 4, blur: 8, spread: -2, color: '#000000', opacity: 0.25, inset: false },
+        { x: 1, y: 1, blur: 0, spread: 0, color: '#ffffff', opacity: 1, inset: true },
+      ]),
+    ).toBe('0px 4px 8px -2px rgb(0 0 0 / 0.25), inset 1px 1px 0px 0px rgb(255 255 255 / 1)')
   })
   it('border-radius abreviado', () => {
     expect(radiusCss({ tl: 8, tr: 8, br: 8, bl: 8 }, 'px')).toBe('8px')
@@ -49,7 +73,8 @@ describe('generadores CSS', () => {
     const base = { r: 255, g: 0, b: 0 }
     expect(palette(base, 'complementary')[4]).toBe('#00ffff')
     expect(palette(base, 'triadic').slice(0, 3)).toEqual(['#ff0000', '#00ff00', '#0000ff'])
-    for (const h of ['analogous', 'split', 'tetradic', 'monochromatic'] as const) expect(palette(base, h)).toHaveLength(5)
+    for (const h of ['analogous', 'split', 'tetradic', 'monochromatic'] as const)
+      expect(palette(base, h)).toHaveLength(5)
     expect(toCssVariables(['#000'])).toBe(':root {\n  --color-1: #000;\n}')
   })
   it('escala tipográfica', () => {

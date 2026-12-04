@@ -1,14 +1,33 @@
 import { describe, expect, it } from 'vitest'
 import { simplify, nearestNamed } from '../aspect-ratio-calculator/ratio'
 import { evaluate, formatResult } from '../calculator/expression'
-import { addPercent, change, percentOf, reversePercent, subtractPercent, whatPercent } from '../percentage-calculator/percent'
+import {
+  addPercent,
+  change,
+  percentOf,
+  reversePercent,
+  subtractPercent,
+  whatPercent,
+} from '../percentage-calculator/percent'
 import { emailPayload, phonePayload, wifiPayload } from '../qr-code-generator/qr'
 import { convert, QUANTITIES } from '../unit-converter/units'
 
 describe('calculadora', () => {
   it.each([
-    ['2+3*4', 14], ['(2+3)*4', 20], ['2^3^2', 512], ['-2^2', -4], ['10/4', 2.5], ['3,5 + 1,5', 5], ['50%', 0.5],
-    ['200 * 21%', 42], ['sqrt(16)+abs(-3)', 7], ['2pi', 2 * Math.PI], ['2(3+1)', 8], ['10 − 4 × 2 ÷ 4', 8], ['log(1000)', 3], ['ln(e)', 1],
+    ['2+3*4', 14],
+    ['(2+3)*4', 20],
+    ['2^3^2', 512],
+    ['-2^2', -4],
+    ['10/4', 2.5],
+    ['3,5 + 1,5', 5],
+    ['50%', 0.5],
+    ['200 * 21%', 42],
+    ['sqrt(16)+abs(-3)', 7],
+    ['2pi', 2 * Math.PI],
+    ['2(3+1)', 8],
+    ['10 − 4 × 2 ÷ 4', 8],
+    ['log(1000)', 3],
+    ['ln(e)', 1],
   ])('%s = %s', (expr, expected) => {
     expect(evaluate(expr)).toBeCloseTo(expected as number, 10)
   })
@@ -62,8 +81,12 @@ describe('proporciones y porcentajes', () => {
 
 describe('códigos QR', () => {
   it('genera cargas Wi-Fi, email y teléfono estándar', () => {
-    expect(wifiPayload({ ssid: 'IDEXA;Sevilla', password: 'p:a"ss\\', security: 'WPA', hidden: true })).toBe('WIFI:T:WPA;S:IDEXA\\;Sevilla;P:p\\:a\\"ss\\\\;H:true;;')
-    expect(wifiPayload({ ssid: 'Libre', password: 'x', security: 'nopass', hidden: false })).toBe('WIFI:T:nopass;S:Libre;;')
+    expect(
+      wifiPayload({ ssid: 'IDEXA;Sevilla', password: 'p:a"ss\\', security: 'WPA', hidden: true }),
+    ).toBe('WIFI:T:WPA;S:IDEXA\\;Sevilla;P:p\\:a\\"ss\\\\;H:true;;')
+    expect(wifiPayload({ ssid: 'Libre', password: 'x', security: 'nopass', hidden: false })).toBe(
+      'WIFI:T:nopass;S:Libre;;',
+    )
     expect(emailPayload('a@b.es', 'Hola mundo', '')).toBe('mailto:a@b.es?subject=Hola%20mundo')
     expect(phonePayload('+34 600-00 00 00')).toBe('tel:+34600000000')
   })
