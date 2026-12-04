@@ -63,7 +63,16 @@ export const toolImplementations: Readonly<Record<string, ToolLoader>> = {
   'social-image-maker': () => import('@/tools/social-image-maker'),
   'instagram-image-resizer': () => import('@/tools/instagram-image-resizer'),
   'linkedin-image-resizer': () => import('@/tools/linkedin-image-resizer'),
-  'youtube-thumbnail-generator': () => import('@/tools/youtube-thumbnail-generator'),
+  'youtube-thumbnail-generator': () => import('@/tools/youtube-thumbnail-generator'), // Fase 5
+  'pdf-merger': () => import('@/tools/pdf-merger'),
+  'pdf-splitter': () => import('@/tools/pdf-splitter'),
+  'pdf-compressor': () => import('@/tools/pdf-compressor'),
+  'pdf-viewer': () => import('@/tools/pdf-viewer'),
+  'pdf-page-extractor': () => import('@/tools/pdf-page-extractor'),
+  'pdf-page-rotator': () => import('@/tools/pdf-page-rotator'),
+  'pdf-page-reorder': () => import('@/tools/pdf-page-reorder'),
+  'pdf-to-images': () => import('@/tools/pdf-to-images'),
+  'images-to-pdf': () => import('@/tools/images-to-pdf'),
 }
 
 export function getToolLoader(id: string): ToolLoader | undefined {

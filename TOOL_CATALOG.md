@@ -18,9 +18,9 @@ En la interfaz, `PLANNED` se muestra como «Próximamente», `IN_PROGRESS` como 
 | Estado | Herramientas |
 |---|---|
 | RELEASED | 0 (no hay despliegue) |
-| TESTED | 54 |
+| TESTED | 63 |
 | IMPLEMENTED / IN_PROGRESS | 0 |
-| PLANNED | 28 |
+| PLANNED | 19 |
 | **Total canónico** | **82** (85 propuestas − 3 duplicidades resueltas) |
 
 ### Duplicidades resueltas (herramienta canónica + enlace cruzado)
@@ -51,15 +51,15 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | Imágenes | Optimizador de imágenes | Image Optimizer | `image-optimizer` | 4 | TESTED |
 | Imágenes | Visor de metadatos de imagen | Image Metadata Viewer | `image-metadata-viewer` | 4 | TESTED |
 | Imágenes (+ Seguridad) | Eliminar EXIF | EXIF Remover | `exif-remover` | 4 | TESTED |
-| Imágenes (+ PDF) | Imágenes a PDF | Images to PDF | `images-to-pdf` | 5 | PLANNED |
-| PDF | Unir PDF | PDF Merger | `pdf-merger` | 5 | PLANNED |
-| PDF | Dividir PDF | PDF Splitter | `pdf-splitter` | 5 | PLANNED |
-| PDF | Comprimir PDF | PDF Compressor | `pdf-compressor` | 5 | PLANNED |
-| PDF | Visor de PDF | PDF Viewer | `pdf-viewer` | 5 | PLANNED |
-| PDF | Extraer páginas de PDF | PDF Page Extractor | `pdf-page-extractor` | 5 | PLANNED |
-| PDF | Rotar páginas de PDF | PDF Page Rotator | `pdf-page-rotator` | 5 | PLANNED |
-| PDF | Reordenar páginas de PDF | PDF Page Reorder | `pdf-page-reorder` | 5 | PLANNED |
-| PDF | PDF a imágenes | PDF to Images | `pdf-to-images` | 5 | PLANNED |
+| Imágenes (+ PDF) | Imágenes a PDF | Images to PDF | `images-to-pdf` | 5 | TESTED |
+| PDF | Unir PDF | PDF Merger | `pdf-merger` | 5 | TESTED |
+| PDF | Dividir PDF | PDF Splitter | `pdf-splitter` | 5 | TESTED |
+| PDF | Comprimir PDF | PDF Compressor | `pdf-compressor` | 5 | TESTED |
+| PDF | Visor de PDF | PDF Viewer | `pdf-viewer` | 5 | TESTED |
+| PDF | Extraer páginas de PDF | PDF Page Extractor | `pdf-page-extractor` | 5 | TESTED |
+| PDF | Rotar páginas de PDF | PDF Page Rotator | `pdf-page-rotator` | 5 | TESTED |
+| PDF | Reordenar páginas de PDF | PDF Page Reorder | `pdf-page-reorder` | 5 | TESTED |
+| PDF | PDF a imágenes | PDF to Images | `pdf-to-images` | 5 | TESTED |
 | Datos | Visor de CSV | CSV Viewer | `csv-viewer` | 6 | PLANNED |
 | Datos | Analizador de CSV | CSV Analyzer | `csv-analyzer` | 6 | PLANNED |
 | Datos | Limpiador de CSV | CSV Cleaner | `csv-cleaner` | 6 | PLANNED |

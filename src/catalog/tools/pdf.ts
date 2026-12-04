@@ -13,6 +13,7 @@ import { defineTools } from '../define'
 export const pdfTools = defineTools([
   {
     id: 'pdf-merger',
+    status: 'TESTED',
     slug: 'pdf-merger',
     name: 'Unir PDF',
     englishName: 'PDF Merger',
@@ -28,6 +29,7 @@ export const pdfTools = defineTools([
   },
   {
     id: 'pdf-splitter',
+    status: 'TESTED',
     slug: 'pdf-splitter',
     name: 'Dividir PDF',
     englishName: 'PDF Splitter',
@@ -43,6 +45,7 @@ export const pdfTools = defineTools([
   },
   {
     id: 'pdf-compressor',
+    status: 'TESTED',
     slug: 'pdf-compressor',
     name: 'Comprimir PDF',
     englishName: 'PDF Compressor',
@@ -57,6 +60,7 @@ export const pdfTools = defineTools([
   },
   {
     id: 'pdf-viewer',
+    status: 'TESTED',
     slug: 'pdf-viewer',
     name: 'Visor de PDF',
     englishName: 'PDF Viewer',
@@ -71,6 +75,7 @@ export const pdfTools = defineTools([
   },
   {
     id: 'pdf-page-extractor',
+    status: 'TESTED',
     slug: 'pdf-page-extractor',
     name: 'Extraer páginas de PDF',
     englishName: 'PDF Page Extractor',
@@ -85,6 +90,7 @@ export const pdfTools = defineTools([
   },
   {
     id: 'pdf-page-rotator',
+    status: 'TESTED',
     slug: 'pdf-page-rotator',
     name: 'Rotar páginas de PDF',
     englishName: 'PDF Page Rotator',
@@ -99,6 +105,7 @@ export const pdfTools = defineTools([
   },
   {
     id: 'pdf-page-reorder',
+    status: 'TESTED',
     slug: 'pdf-page-reorder',
     name: 'Reordenar páginas de PDF',
     englishName: 'PDF Page Reorder',
@@ -113,6 +120,7 @@ export const pdfTools = defineTools([
   },
   {
     id: 'pdf-to-images',
+    status: 'TESTED',
     slug: 'pdf-to-images',
     name: 'PDF a imágenes',
     englishName: 'PDF to Images',

@@ -135,6 +135,7 @@ export const imageTools = defineTools([
   },
   {
     id: 'images-to-pdf',
+    status: 'TESTED',
     slug: 'images-to-pdf',
     name: 'Imágenes a PDF',
     englishName: 'Images to PDF',

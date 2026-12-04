@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { isRunnable, tools } from '@/catalog/registry'
 import { useFavorites } from '@/features/favorites/store'
 import { useHistory } from '@/features/history/store'
 import { useUi } from '@/features/ui/store'
@@ -32,9 +33,11 @@ describe('rutas', () => {
     expect(screen.getByRole('link', { name: 'Imágenes a PDF' })).toBeInTheDocument()
   })
 
-  it('muestra una herramienta planificada sin simular funcionalidad', async () => {
-    renderApp('/tools/pdf-merger')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Unir PDF' })).toBeInTheDocument()
+  const planned = tools.find((t) => !isRunnable(t))
+  it.skipIf(!planned)('muestra una herramienta planificada sin simular funcionalidad', async () => {
+    if (!planned) return
+    renderApp(`/tools/${planned.slug}`)
+    expect(await screen.findByRole('heading', { level: 1, name: planned.name })).toBeInTheDocument()
     expect(screen.getByText('Esta herramienta todavía no está disponible')).toBeInTheDocument()
     expect(screen.queryByTestId('file-input')).not.toBeInTheDocument()
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toContain(
@@ -113,7 +116,7 @@ describe('Universal Drop', () => {
       makeFile([...SIGNATURES.pdf], 'contrato.pdf'),
     )
     expect(await within(drop).findByText(/Documento PDF/)).toBeInTheDocument()
-    expect(within(drop).getByText(/herramientas compatibles en desarrollo/)).toBeInTheDocument()
+    expect(within(drop).getByRole('button', { name: /Abrir con Unir PDF/ })).toBeInTheDocument()
     await user.click(
       within(drop).getByRole('button', { name: /Abrir con Detector de tipo de archivo/ }),
     )
