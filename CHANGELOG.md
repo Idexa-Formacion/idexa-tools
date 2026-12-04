@@ -4,7 +4,12 @@ Los cambios relevantes se documentan aquí. Formato inspirado en Keep a Changelo
 
 ## [Unreleased]
 
-Nada todavía. Siguiente: Fase 8 (optimización).
+### Fixed
+- Herramientas que fallaban al abrirse en un entorno local con `node_modules` desactualizado (dependencias de las fases 3–7 sin instalar).
+- Error de carga de una herramienta: el botón «Reintentar» no podía funcionar (React cachea la importación fallida). Ahora se reconoce el fallo de carga del módulo, se explica y se ofrece «Recargar página».
+
+### Added
+- `scripts/check-deps.mjs`, ejecutado antes de `npm run dev` y `npm run build`: si faltan dependencias, se detiene y pide `npm install`.
 
 ## [0.2.0] — 2026-12-04
 

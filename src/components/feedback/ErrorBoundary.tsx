@@ -1,6 +1,7 @@
 import { AlertTriangle, RotateCcw } from 'lucide-react'
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { isChunkLoadError } from './chunkError'
 
 interface Props {
   children: ReactNode
@@ -31,6 +32,21 @@ export class ErrorBoundary extends Component<Props, State> {
 
   override render() {
     if (!this.state.error) return this.props.children
+    if (isChunkLoadError(this.state.error)) {
+      return (
+        <ErrorPanel
+          title="No se pudo cargar esta herramienta"
+          message={
+            import.meta.env.DEV
+              ? 'No se pudo descargar el módulo de la herramienta. En desarrollo suele deberse a dependencias sin instalar: ejecuta «npm install» y reinicia el servidor.'
+              : 'Puede que la aplicación se haya actualizado o que se haya perdido la conexión. Recarga la página para obtener la versión actual.'
+          }
+          retryLabel="Recargar página"
+          onRetry={() => window.location.reload()}
+          plainMessage
+        />
+      )
+    }
     return (
       <ErrorPanel
         title={this.props.title ?? 'Algo ha fallado al mostrar esta sección'}
@@ -45,10 +61,14 @@ export function ErrorPanel({
   title,
   message,
   onRetry,
+  retryLabel = 'Reintentar',
+  plainMessage = false,
 }: {
   title: string
   message?: string
   onRetry?: () => void
+  retryLabel?: string
+  plainMessage?: boolean
 }) {
   return (
     <div
@@ -59,13 +79,21 @@ export function ErrorPanel({
       <div className="space-y-1">
         <p className="text-foreground text-sm font-semibold">{title}</p>
         {message && (
-          <p className="text-muted-foreground max-w-md font-mono text-xs break-words">{message}</p>
+          <p
+            className={
+              plainMessage
+                ? 'text-muted-foreground max-w-md text-sm'
+                : 'text-muted-foreground max-w-md font-mono text-xs break-words'
+            }
+          >
+            {message}
+          </p>
         )}
       </div>
       {onRetry && (
         <Button variant="secondary" size="sm" onClick={onRetry}>
           <RotateCcw aria-hidden />
-          Reintentar
+          {retryLabel}
         </Button>
       )}
     </div>

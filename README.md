@@ -34,10 +34,12 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
+**Después de cada actualización del código, ejecuta `npm install` de nuevo**: las fases añaden librerías. `npm run dev` y `npm run build` comprueban antes de arrancar que no falte ninguna. Si Vite sigue mostrando «Outdated Optimize Dep» tras instalar, reinicia el servidor con `npx vite --force`.
+
 | Script | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo con recarga en caliente |
-| `npm run build` | Typecheck (`tsc -b`) + build de producción en `dist/` |
+| `npm run build` | Comprobación de dependencias + typecheck (`tsc -b`) + build de producción en `dist/` + `sitemap.xml` |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
 | `npm run lint` | ESLint (TypeScript estricto, React Hooks, jsx-a11y) |
 | `npm run format` / `format:check` | Prettier (con orden de clases Tailwind) |

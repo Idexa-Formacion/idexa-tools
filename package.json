@@ -16,7 +16,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "catalog:table": "node scripts/catalog-table.mjs"
+    "catalog:table": "node scripts/catalog-table.mjs",
+    "predev": "node scripts/check-deps.mjs",
+    "prebuild": "node scripts/check-deps.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",
