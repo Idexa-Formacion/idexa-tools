@@ -56,6 +56,7 @@ export const socialTools = defineTools([
   },
   {
     id: 'social-character-counter',
+    status: 'TESTED',
     slug: 'social-character-counter',
     name: 'Contador para redes sociales',
     englishName: 'Social Character Counter',

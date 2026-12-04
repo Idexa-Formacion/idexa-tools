@@ -14,16 +14,16 @@ import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { Section } from '@/components/ui/section'
 import { useDocumentMeta } from '@/lib/useDocumentMeta'
+import { cn } from '@/lib/utils'
 import NotFoundPage from './NotFoundPage'
 
-const FORMAT_LABEL: Partial<Record<Format, string>> = {
-  text: 'Texto',
-  '*': 'Cualquier archivo',
-  none: '—',
-}
+const FORMAT_LABEL: Partial<Record<Format, string>> = { text: 'Texto', '*': 'Cualquier archivo' }
 
-function formatList(list: Format[]): string {
-  return list.map((f) => FORMAT_LABEL[f] ?? f.toUpperCase()).join(', ')
+function formatList(list: Format[], kind: 'in' | 'out'): string {
+  const items = list.filter((f) => f !== 'none').map((f) => FORMAT_LABEL[f] ?? f.toUpperCase())
+  if (list.includes('none'))
+    items.push(kind === 'in' ? 'Sin archivo (se configura en pantalla)' : 'Resultado en pantalla')
+  return items.join(', ')
 }
 
 function InfoRow({ label, children }: { label: string; children: ReactNode }) {
@@ -35,7 +35,7 @@ function InfoRow({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-function ToolInfo({ tool }: { tool: ToolMeta }) {
+function ToolInfo({ tool, wide = false }: { tool: ToolMeta; wide?: boolean }) {
   return (
     <aside
       aria-labelledby="tool-info-title"
@@ -44,12 +44,18 @@ function ToolInfo({ tool }: { tool: ToolMeta }) {
       <h2 id="tool-info-title" className="text-foreground text-sm font-semibold">
         Ficha técnica
       </h2>
-      <dl className="divide-border mt-2 divide-y">
-        <InfoRow label="Entrada">{formatList(tool.inputs)}</InfoRow>
-        <InfoRow label="Salida">{formatList(tool.outputs)}</InfoRow>
+      <dl
+        className={cn(
+          'divide-border mt-2 divide-y',
+          wide &&
+            'md:[&>div]:border-border md:grid md:grid-cols-2 md:gap-x-10 md:divide-y-0 md:[&>div]:border-b',
+        )}
+      >
+        <InfoRow label="Entrada">{formatList(tool.inputs, 'in')}</InfoRow>
+        <InfoRow label="Salida">{formatList(tool.outputs, 'out')}</InfoRow>
         <InfoRow label="Procesamiento">
           {tool.local
-            ? 'En tu navegador. Los archivos no se suben.'
+            ? 'En tu navegador. Nada se envía a ningún servidor.'
             : 'Requiere un servicio externo (se pedirá consentimiento).'}
         </InfoRow>
         {tool.dependencies && tool.dependencies.length > 0 && (
@@ -165,12 +171,21 @@ export default function ToolPage() {
         actions={runnable ? <FavoriteButton tool={tool} withLabel /> : undefined}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0">
-          {runnable ? <ToolRunner tool={tool} /> : <PlannedNotice tool={tool} />}
+      {runnable ? (
+        <div className="space-y-6">
+          <div className="min-w-0">
+            <ToolRunner tool={tool} />
+          </div>
+          <ToolInfo tool={tool} wide />
         </div>
-        <ToolInfo tool={tool} />
-      </div>
+      ) : (
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="min-w-0">
+            <PlannedNotice tool={tool} />
+          </div>
+          <ToolInfo tool={tool} />
+        </div>
+      )}
 
       {related.length > 0 && (
         <Section id="relacionadas" title={`Más herramientas de ${category.name}`}>

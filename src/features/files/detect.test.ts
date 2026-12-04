@@ -86,7 +86,7 @@ describe('detectFormat', () => {
   })
 
   it('ignora la marca BOM UTF-8', () => {
-    expect(detectFormat({ bytes: text('﻿{"ok":true}'), name: 'a.json' }).format).toBe('json')
+    expect(detectFormat({ bytes: text('\uFEFF{"ok":true}'), name: 'a.json' }).format).toBe('json')
   })
 
   it('no confunde un SVG renombrado a PNG', () => {

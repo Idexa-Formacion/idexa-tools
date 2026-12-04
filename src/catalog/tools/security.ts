@@ -4,6 +4,7 @@ import { defineTools } from '../define'
 export const securityTools = defineTools([
   {
     id: 'password-generator',
+    status: 'TESTED',
     slug: 'password-generator',
     name: 'Generador de contraseñas',
     englishName: 'Password Generator',
@@ -19,6 +20,7 @@ export const securityTools = defineTools([
   },
   {
     id: 'passphrase-generator',
+    status: 'TESTED',
     slug: 'passphrase-generator',
     name: 'Generador de frases de paso',
     englishName: 'Passphrase Generator',
@@ -33,6 +35,7 @@ export const securityTools = defineTools([
   },
   {
     id: 'random-string-generator',
+    status: 'TESTED',
     slug: 'random-string-generator',
     name: 'Cadenas aleatorias',
     englishName: 'Random String Generator',
@@ -47,6 +50,7 @@ export const securityTools = defineTools([
   },
   {
     id: 'secret-key-generator',
+    status: 'TESTED',
     slug: 'secret-key-generator',
     name: 'Generador de claves secretas',
     englishName: 'Secret Key Generator',
@@ -61,6 +65,7 @@ export const securityTools = defineTools([
   },
   {
     id: 'text-redactor',
+    status: 'TESTED',
     slug: 'text-redactor',
     name: 'Redactor de datos sensibles',
     englishName: 'Text Redactor',

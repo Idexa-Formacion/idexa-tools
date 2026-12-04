@@ -4,6 +4,7 @@ import { defineTools } from '../define'
 export const utilityTools = defineTools([
   {
     id: 'calculator',
+    status: 'TESTED',
     slug: 'calculator',
     name: 'Calculadora',
     englishName: 'Calculator',
@@ -17,6 +18,7 @@ export const utilityTools = defineTools([
   },
   {
     id: 'unit-converter',
+    status: 'TESTED',
     slug: 'unit-converter',
     name: 'Conversor de unidades',
     englishName: 'Unit Converter',
@@ -30,6 +32,7 @@ export const utilityTools = defineTools([
   },
   {
     id: 'qr-code-generator',
+    status: 'TESTED',
     slug: 'qr-code-generator',
     name: 'Generador de códigos QR',
     englishName: 'QR Code Generator',
@@ -45,6 +48,7 @@ export const utilityTools = defineTools([
   },
   {
     id: 'aspect-ratio-calculator',
+    status: 'TESTED',
     slug: 'aspect-ratio-calculator',
     name: 'Calculadora de proporciones',
     englishName: 'Aspect Ratio Calculator',
@@ -58,6 +62,7 @@ export const utilityTools = defineTools([
   },
   {
     id: 'percentage-calculator',
+    status: 'TESTED',
     slug: 'percentage-calculator',
     name: 'Calculadora de porcentajes',
     englishName: 'Percentage Calculator',

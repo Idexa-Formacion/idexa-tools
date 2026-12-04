@@ -18,9 +18,9 @@ En la interfaz, `PLANNED` se muestra como «Próximamente», `IN_PROGRESS` como 
 | Estado | Herramientas |
 |---|---|
 | RELEASED | 0 (no hay despliegue) |
-| TESTED | 1 — `file-type-detector` |
+| TESTED | 38 |
 | IMPLEMENTED / IN_PROGRESS | 0 |
-| PLANNED | 81 |
+| PLANNED | 44 |
 | **Total canónico** | **82** (85 propuestas − 3 duplicidades resueltas) |
 
 ### Duplicidades resueltas (herramienta canónica + enlace cruzado)
@@ -68,42 +68,42 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | Datos (+ Desarrollo) | Formateador de JSON | JSON Formatter | `json-formatter` | 6 | PLANNED |
 | Datos | Validador de JSON | JSON Validator | `json-validator` | 6 | PLANNED |
 | Datos | Visor de JSON | JSON Viewer | `json-viewer` | 6 | PLANNED |
-| Desarrollo | Probador de regex | Regex Tester | `regex-tester` | 3 | PLANNED |
-| Desarrollo (+ Texto) | Comparador de textos | Diff Checker | `diff-checker` — alias: text-diff | 3 | PLANNED |
-| Desarrollo (+ Seguridad) | Decodificador JWT | JWT Decoder | `jwt-decoder` — alias: jwt-inspector | 3 | PLANNED |
-| Desarrollo | Base64 codificar / decodificar | Base64 Encoder / Decoder | `base64-tool` | 3 | PLANNED |
-| Desarrollo | URL codificar / decodificar | URL Encoder / Decoder | `url-encoder-decoder` | 3 | PLANNED |
-| Desarrollo | HTML codificar / decodificar | HTML Encoder / Decoder | `html-encoder-decoder` | 3 | PLANNED |
-| Desarrollo (+ Seguridad) | Generador de hash | Hash Generator | `hash-generator` | 3 | PLANNED |
-| Desarrollo | Generador de UUID | UUID Generator | `uuid-generator` | 3 | PLANNED |
-| Desarrollo | Conversor de timestamp | Timestamp Converter | `timestamp-converter` | 3 | PLANNED |
-| Desarrollo | Formateador de SQL | SQL Formatter | `sql-formatter` | 3 | PLANNED |
-| Desarrollo | Formateador de YAML | YAML Formatter | `yaml-formatter` | 3 | PLANNED |
-| Texto | Contador de palabras | Word Counter | `word-counter` | 3 | PLANNED |
-| Texto | Contador de caracteres | Character Counter | `character-counter` | 3 | PLANNED |
-| Texto | Limpiador de texto | Text Cleaner | `text-cleaner` | 3 | PLANNED |
-| Texto | Editor Markdown | Markdown Editor | `markdown-editor` | 3 | PLANNED |
-| Texto | Vista previa de Markdown | Markdown Preview | `markdown-preview` | 3 | PLANNED |
-| Texto | Eliminar líneas duplicadas | Remove Duplicate Lines | `remove-duplicate-lines` | 3 | PLANNED |
-| Texto | Ordenar líneas | Sort Lines | `sort-lines` | 3 | PLANNED |
-| Texto | Tiempo de lectura | Reading Time Calculator | `reading-time-calculator` | 3 | PLANNED |
-| Diseño | Selector de color | Color Picker | `color-picker` | 3 | PLANNED |
-| Diseño | Generador de degradados | Gradient Generator | `gradient-generator` | 3 | PLANNED |
-| Diseño | Generador de paletas | Palette Generator | `palette-generator` | 3 | PLANNED |
-| Diseño | Generador de sombras CSS | CSS Box Shadow Generator | `box-shadow-generator` | 3 | PLANNED |
-| Diseño | Generador de border-radius | Border Radius Generator | `border-radius-generator` | 3 | PLANNED |
-| Diseño | Comprobador de contraste | Contrast Checker | `contrast-checker` | 3 | PLANNED |
-| Diseño | Escala tipográfica | Typography Scale Generator | `typography-scale-generator` | 3 | PLANNED |
+| Desarrollo | Probador de regex | Regex Tester | `regex-tester` | 3 | TESTED |
+| Desarrollo (+ Texto) | Comparador de textos | Diff Checker | `diff-checker` — alias: text-diff | 3 | TESTED |
+| Desarrollo (+ Seguridad) | Decodificador JWT | JWT Decoder | `jwt-decoder` — alias: jwt-inspector | 3 | TESTED |
+| Desarrollo | Base64 codificar / decodificar | Base64 Encoder / Decoder | `base64-tool` | 3 | TESTED |
+| Desarrollo | URL codificar / decodificar | URL Encoder / Decoder | `url-encoder-decoder` | 3 | TESTED |
+| Desarrollo | HTML codificar / decodificar | HTML Encoder / Decoder | `html-encoder-decoder` | 3 | TESTED |
+| Desarrollo (+ Seguridad) | Generador de hash | Hash Generator | `hash-generator` | 3 | TESTED |
+| Desarrollo | Generador de UUID | UUID Generator | `uuid-generator` | 3 | TESTED |
+| Desarrollo | Conversor de timestamp | Timestamp Converter | `timestamp-converter` | 3 | TESTED |
+| Desarrollo | Formateador de SQL | SQL Formatter | `sql-formatter` | 3 | TESTED |
+| Desarrollo | Formateador de YAML | YAML Formatter | `yaml-formatter` | 3 | TESTED |
+| Texto | Contador de palabras | Word Counter | `word-counter` | 3 | TESTED |
+| Texto | Contador de caracteres | Character Counter | `character-counter` | 3 | TESTED |
+| Texto | Limpiador de texto | Text Cleaner | `text-cleaner` | 3 | TESTED |
+| Texto | Editor Markdown | Markdown Editor | `markdown-editor` | 3 | TESTED |
+| Texto | Vista previa de Markdown | Markdown Preview | `markdown-preview` | 3 | TESTED |
+| Texto | Eliminar líneas duplicadas | Remove Duplicate Lines | `remove-duplicate-lines` | 3 | TESTED |
+| Texto | Ordenar líneas | Sort Lines | `sort-lines` | 3 | TESTED |
+| Texto | Tiempo de lectura | Reading Time Calculator | `reading-time-calculator` | 3 | TESTED |
+| Diseño | Selector de color | Color Picker | `color-picker` | 3 | TESTED |
+| Diseño | Generador de degradados | Gradient Generator | `gradient-generator` | 3 | TESTED |
+| Diseño | Generador de paletas | Palette Generator | `palette-generator` | 3 | TESTED |
+| Diseño | Generador de sombras CSS | CSS Box Shadow Generator | `box-shadow-generator` | 3 | TESTED |
+| Diseño | Generador de border-radius | Border Radius Generator | `border-radius-generator` | 3 | TESTED |
+| Diseño | Comprobador de contraste | Contrast Checker | `contrast-checker` | 3 | TESTED |
+| Diseño | Escala tipográfica | Typography Scale Generator | `typography-scale-generator` | 3 | TESTED |
 | Archivos | Crear ZIP | ZIP Creator | `zip-creator` | 4 | PLANNED |
 | Archivos | Extraer ZIP | ZIP Extractor | `zip-extractor` | 4 | PLANNED |
 | Archivos | Inspector de archivos | File Inspector | `file-inspector` | 4 | PLANNED |
 | Archivos | Detector de tipo de archivo | File Type Detector | `file-type-detector` | 2 | TESTED |
 | Archivos | Metadatos de archivo | File Metadata Viewer | `file-metadata-viewer` | 4 | PLANNED |
-| Utilidades | Calculadora | Calculator | `calculator` | 3 | PLANNED |
-| Utilidades | Conversor de unidades | Unit Converter | `unit-converter` | 3 | PLANNED |
-| Utilidades | Generador de códigos QR | QR Code Generator | `qr-code-generator` | 3 | PLANNED |
-| Utilidades | Calculadora de proporciones | Aspect Ratio Calculator | `aspect-ratio-calculator` | 3 | PLANNED |
-| Utilidades | Calculadora de porcentajes | Percentage Calculator | `percentage-calculator` | 3 | PLANNED |
+| Utilidades | Calculadora | Calculator | `calculator` | 3 | TESTED |
+| Utilidades | Conversor de unidades | Unit Converter | `unit-converter` | 3 | TESTED |
+| Utilidades | Generador de códigos QR | QR Code Generator | `qr-code-generator` | 3 | TESTED |
+| Utilidades | Calculadora de proporciones | Aspect Ratio Calculator | `aspect-ratio-calculator` | 3 | TESTED |
+| Utilidades | Calculadora de porcentajes | Percentage Calculator | `percentage-calculator` | 3 | TESTED |
 | Empresa | Generador de facturas | Invoice Generator | `invoice-generator` | 6 | PLANNED |
 | Empresa | Generador de recibos | Receipt Generator | `receipt-generator` | 6 | PLANNED |
 | Empresa | Informe de gastos | Expense Report Generator | `expense-report-generator` | 6 | PLANNED |
@@ -113,12 +113,12 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | Redes sociales | Imágenes para Instagram | Instagram Image Resizer | `instagram-image-resizer` | 4 | PLANNED |
 | Redes sociales | Imágenes para LinkedIn | LinkedIn Image Resizer | `linkedin-image-resizer` | 4 | PLANNED |
 | Redes sociales | Miniaturas para YouTube | YouTube Thumbnail Generator | `youtube-thumbnail-generator` | 4 | PLANNED |
-| Redes sociales | Contador para redes sociales | Social Character Counter | `social-character-counter` | 3 | PLANNED |
-| Seguridad | Generador de contraseñas | Password Generator | `password-generator` | 3 | PLANNED |
-| Seguridad | Generador de frases de paso | Passphrase Generator | `passphrase-generator` | 3 | PLANNED |
-| Seguridad | Cadenas aleatorias | Random String Generator | `random-string-generator` | 3 | PLANNED |
-| Seguridad | Generador de claves secretas | Secret Key Generator | `secret-key-generator` | 3 | PLANNED |
-| Seguridad | Redactor de datos sensibles | Text Redactor | `text-redactor` | 3 | PLANNED |
+| Redes sociales | Contador para redes sociales | Social Character Counter | `social-character-counter` | 3 | TESTED |
+| Seguridad | Generador de contraseñas | Password Generator | `password-generator` | 3 | TESTED |
+| Seguridad | Generador de frases de paso | Passphrase Generator | `passphrase-generator` | 3 | TESTED |
+| Seguridad | Cadenas aleatorias | Random String Generator | `random-string-generator` | 3 | TESTED |
+| Seguridad | Generador de claves secretas | Secret Key Generator | `secret-key-generator` | 3 | TESTED |
+| Seguridad | Redactor de datos sensibles | Text Redactor | `text-redactor` | 3 | TESTED |
 | Multimedia | Inspector de audio | Audio Inspector | `audio-inspector` | 7 | PLANNED |
 | Multimedia | Recortar audio | Audio Trimmer | `audio-trimmer` | 7 | PLANNED |
 | Multimedia | Extraer fotogramas de vídeo | Video Frame Extractor | `video-frame-extractor` | 7 | PLANNED |

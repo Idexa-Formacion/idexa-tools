@@ -21,7 +21,7 @@ describe('rutas', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('en catálogo').nextSibling).toHaveTextContent('82')
     expect(screen.getByTestId('universal-drop')).toBeInTheDocument()
-    expect(document.title).toContain('Idexatools')
+    await waitFor(() => expect(document.title).toContain('Idexatools'))
   })
 
   it('muestra una página de categoría con sus herramientas', async () => {
@@ -71,7 +71,7 @@ describe('rutas', () => {
     await user.type(await screen.findByLabelText('Filtrar herramientas'), 'qr')
     await waitFor(() => expect(router.state.location.search).toBe('?q=qr'))
     expect(screen.getByRole('link', { name: 'Generador de códigos QR' })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Disponibles' }))
+    await user.click(screen.getByRole('button', { name: 'Próximamente' }))
     expect(await screen.findByText('No hay herramientas con estos filtros')).toBeInTheDocument()
   })
 })

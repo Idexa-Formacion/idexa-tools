@@ -16,6 +16,7 @@ import { defineTools } from '../define'
 export const developerTools = defineTools([
   {
     id: 'regex-tester',
+    status: 'TESTED',
     slug: 'regex-tester',
     name: 'Probador de regex',
     englishName: 'Regex Tester',
@@ -30,6 +31,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'diff-checker',
+    status: 'TESTED',
     slug: 'diff-checker',
     name: 'Comparador de textos',
     englishName: 'Diff Checker',
@@ -46,6 +48,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'jwt-decoder',
+    status: 'TESTED',
     slug: 'jwt-decoder',
     name: 'Decodificador JWT',
     englishName: 'JWT Decoder',
@@ -61,6 +64,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'base64-tool',
+    status: 'TESTED',
     slug: 'base64-tool',
     name: 'Base64 codificar / decodificar',
     englishName: 'Base64 Encoder / Decoder',
@@ -74,6 +78,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'url-encoder-decoder',
+    status: 'TESTED',
     slug: 'url-encoder-decoder',
     name: 'URL codificar / decodificar',
     englishName: 'URL Encoder / Decoder',
@@ -87,6 +92,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'html-encoder-decoder',
+    status: 'TESTED',
     slug: 'html-encoder-decoder',
     name: 'HTML codificar / decodificar',
     englishName: 'HTML Encoder / Decoder',
@@ -100,6 +106,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'hash-generator',
+    status: 'TESTED',
     slug: 'hash-generator',
     name: 'Generador de hash',
     englishName: 'Hash Generator',
@@ -116,6 +123,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'uuid-generator',
+    status: 'TESTED',
     slug: 'uuid-generator',
     name: 'Generador de UUID',
     englishName: 'UUID Generator',
@@ -130,6 +138,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'timestamp-converter',
+    status: 'TESTED',
     slug: 'timestamp-converter',
     name: 'Conversor de timestamp',
     englishName: 'Timestamp Converter',
@@ -143,6 +152,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'sql-formatter',
+    status: 'TESTED',
     slug: 'sql-formatter',
     name: 'Formateador de SQL',
     englishName: 'SQL Formatter',
@@ -156,6 +166,7 @@ export const developerTools = defineTools([
   },
   {
     id: 'yaml-formatter',
+    status: 'TESTED',
     slug: 'yaml-formatter',
     name: 'Formateador de YAML',
     englishName: 'YAML Formatter',

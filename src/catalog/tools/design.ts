@@ -4,6 +4,7 @@ import { defineTools } from '../define'
 export const designTools = defineTools([
   {
     id: 'color-picker',
+    status: 'TESTED',
     slug: 'color-picker',
     name: 'Selector de color',
     englishName: 'Color Picker',
@@ -18,6 +19,7 @@ export const designTools = defineTools([
   },
   {
     id: 'gradient-generator',
+    status: 'TESTED',
     slug: 'gradient-generator',
     name: 'Generador de degradados',
     englishName: 'Gradient Generator',
@@ -31,6 +33,7 @@ export const designTools = defineTools([
   },
   {
     id: 'palette-generator',
+    status: 'TESTED',
     slug: 'palette-generator',
     name: 'Generador de paletas',
     englishName: 'Palette Generator',
@@ -44,6 +47,7 @@ export const designTools = defineTools([
   },
   {
     id: 'box-shadow-generator',
+    status: 'TESTED',
     slug: 'box-shadow-generator',
     name: 'Generador de sombras CSS',
     englishName: 'CSS Box Shadow Generator',
@@ -57,6 +61,7 @@ export const designTools = defineTools([
   },
   {
     id: 'border-radius-generator',
+    status: 'TESTED',
     slug: 'border-radius-generator',
     name: 'Generador de border-radius',
     englishName: 'Border Radius Generator',
@@ -70,6 +75,7 @@ export const designTools = defineTools([
   },
   {
     id: 'contrast-checker',
+    status: 'TESTED',
     slug: 'contrast-checker',
     name: 'Comprobador de contraste',
     englishName: 'Contrast Checker',
@@ -84,6 +90,7 @@ export const designTools = defineTools([
   },
   {
     id: 'typography-scale-generator',
+    status: 'TESTED',
     slug: 'typography-scale-generator',
     name: 'Escala tipográfica',
     englishName: 'Typography Scale Generator',

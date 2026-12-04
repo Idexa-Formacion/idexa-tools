@@ -15,6 +15,7 @@ const TEXT = ['text', 'txt', 'md'] as const
 export const textTools = defineTools([
   {
     id: 'word-counter',
+    status: 'TESTED',
     slug: 'word-counter',
     name: 'Contador de palabras',
     englishName: 'Word Counter',
@@ -29,6 +30,7 @@ export const textTools = defineTools([
   },
   {
     id: 'character-counter',
+    status: 'TESTED',
     slug: 'character-counter',
     name: 'Contador de caracteres',
     englishName: 'Character Counter',
@@ -42,6 +44,7 @@ export const textTools = defineTools([
   },
   {
     id: 'text-cleaner',
+    status: 'TESTED',
     slug: 'text-cleaner',
     name: 'Limpiador de texto',
     englishName: 'Text Cleaner',
@@ -55,6 +58,7 @@ export const textTools = defineTools([
   },
   {
     id: 'markdown-editor',
+    status: 'TESTED',
     slug: 'markdown-editor',
     name: 'Editor Markdown',
     englishName: 'Markdown Editor',
@@ -68,6 +72,7 @@ export const textTools = defineTools([
   },
   {
     id: 'markdown-preview',
+    status: 'TESTED',
     slug: 'markdown-preview',
     name: 'Vista previa de Markdown',
     englishName: 'Markdown Preview',
@@ -81,6 +86,7 @@ export const textTools = defineTools([
   },
   {
     id: 'remove-duplicate-lines',
+    status: 'TESTED',
     slug: 'remove-duplicate-lines',
     name: 'Eliminar líneas duplicadas',
     englishName: 'Remove Duplicate Lines',
@@ -94,6 +100,7 @@ export const textTools = defineTools([
   },
   {
     id: 'sort-lines',
+    status: 'TESTED',
     slug: 'sort-lines',
     name: 'Ordenar líneas',
     englishName: 'Sort Lines',
@@ -107,6 +114,7 @@ export const textTools = defineTools([
   },
   {
     id: 'reading-time-calculator',
+    status: 'TESTED',
     slug: 'reading-time-calculator',
     name: 'Tiempo de lectura',
     englishName: 'Reading Time Calculator',
