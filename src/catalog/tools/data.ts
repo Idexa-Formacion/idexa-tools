@@ -13,6 +13,7 @@ import { defineTools } from '../define'
 export const dataTools = defineTools([
   {
     id: 'csv-viewer',
+    status: 'TESTED',
     slug: 'csv-viewer',
     name: 'Visor de CSV',
     englishName: 'CSV Viewer',
@@ -28,6 +29,7 @@ export const dataTools = defineTools([
   },
   {
     id: 'csv-analyzer',
+    status: 'TESTED',
     slug: 'csv-analyzer',
     name: 'Analizador de CSV',
     englishName: 'CSV Analyzer',
@@ -42,6 +44,7 @@ export const dataTools = defineTools([
   },
   {
     id: 'csv-cleaner',
+    status: 'TESTED',
     slug: 'csv-cleaner',
     name: 'Limpiador de CSV',
     englishName: 'CSV Cleaner',
@@ -56,6 +59,7 @@ export const dataTools = defineTools([
   },
   {
     id: 'csv-to-json',
+    status: 'TESTED',
     slug: 'csv-to-json',
     name: 'CSV a JSON',
     englishName: 'CSV to JSON',
@@ -70,6 +74,7 @@ export const dataTools = defineTools([
   },
   {
     id: 'json-to-csv',
+    status: 'TESTED',
     slug: 'json-to-csv',
     name: 'JSON a CSV',
     englishName: 'JSON to CSV',
@@ -84,6 +89,7 @@ export const dataTools = defineTools([
   },
   {
     id: 'json-formatter',
+    status: 'TESTED',
     slug: 'json-formatter',
     name: 'Formateador de JSON',
     englishName: 'JSON Formatter',
@@ -99,6 +105,7 @@ export const dataTools = defineTools([
   },
   {
     id: 'json-validator',
+    status: 'TESTED',
     slug: 'json-validator',
     name: 'Validador de JSON',
     englishName: 'JSON Validator',
@@ -112,6 +119,7 @@ export const dataTools = defineTools([
   },
   {
     id: 'json-viewer',
+    status: 'TESTED',
     slug: 'json-viewer',
     name: 'Visor de JSON',
     englishName: 'JSON Viewer',

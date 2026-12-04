@@ -61,3 +61,17 @@ export async function runImageBatch(page: Page, files: string[], runLabel: strin
       .click(),
   )
 }
+
+/** Extrae el texto de un PDF con PDF.js (en Node, compilación legacy). */
+export async function pdfText(bytes: Buffer): Promise<string> {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: false })
+    .promise
+  let out = ''
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i)
+    const content = await page.getTextContent()
+    out += content.items.map((it) => ('str' in it ? it.str : '')).join(' ') + '\n'
+  }
+  return out.replace(/\s+/g, ' ')
+}

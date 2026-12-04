@@ -1,0 +1,7 @@
+{
+  "curso": "Excel",
+  "alumnos": [
+    { "nombre": "Ana", "notas": [8, 9], "ciudad": { "nombre": "Sevilla" } },
+    { "nombre": "Luis", "notas": [6], "ciudad": { "nombre": "Málaga" } }
+  ]
+}

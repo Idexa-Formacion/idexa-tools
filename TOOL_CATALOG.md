@@ -18,9 +18,9 @@ En la interfaz, `PLANNED` se muestra como «Próximamente», `IN_PROGRESS` como 
 | Estado | Herramientas |
 |---|---|
 | RELEASED | 0 (no hay despliegue) |
-| TESTED | 63 |
+| TESTED | 76 |
 | IMPLEMENTED / IN_PROGRESS | 0 |
-| PLANNED | 19 |
+| PLANNED | 6 |
 | **Total canónico** | **82** (85 propuestas − 3 duplicidades resueltas) |
 
 ### Duplicidades resueltas (herramienta canónica + enlace cruzado)
@@ -60,14 +60,14 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | PDF | Rotar páginas de PDF | PDF Page Rotator | `pdf-page-rotator` | 5 | TESTED |
 | PDF | Reordenar páginas de PDF | PDF Page Reorder | `pdf-page-reorder` | 5 | TESTED |
 | PDF | PDF a imágenes | PDF to Images | `pdf-to-images` | 5 | TESTED |
-| Datos | Visor de CSV | CSV Viewer | `csv-viewer` | 6 | PLANNED |
-| Datos | Analizador de CSV | CSV Analyzer | `csv-analyzer` | 6 | PLANNED |
-| Datos | Limpiador de CSV | CSV Cleaner | `csv-cleaner` | 6 | PLANNED |
-| Datos | CSV a JSON | CSV to JSON | `csv-to-json` | 6 | PLANNED |
-| Datos | JSON a CSV | JSON to CSV | `json-to-csv` | 6 | PLANNED |
-| Datos (+ Desarrollo) | Formateador de JSON | JSON Formatter | `json-formatter` | 6 | PLANNED |
-| Datos | Validador de JSON | JSON Validator | `json-validator` | 6 | PLANNED |
-| Datos | Visor de JSON | JSON Viewer | `json-viewer` | 6 | PLANNED |
+| Datos | Visor de CSV | CSV Viewer | `csv-viewer` | 6 | TESTED |
+| Datos | Analizador de CSV | CSV Analyzer | `csv-analyzer` | 6 | TESTED |
+| Datos | Limpiador de CSV | CSV Cleaner | `csv-cleaner` | 6 | TESTED |
+| Datos | CSV a JSON | CSV to JSON | `csv-to-json` | 6 | TESTED |
+| Datos | JSON a CSV | JSON to CSV | `json-to-csv` | 6 | TESTED |
+| Datos (+ Desarrollo) | Formateador de JSON | JSON Formatter | `json-formatter` | 6 | TESTED |
+| Datos | Validador de JSON | JSON Validator | `json-validator` | 6 | TESTED |
+| Datos | Visor de JSON | JSON Viewer | `json-viewer` | 6 | TESTED |
 | Desarrollo | Probador de regex | Regex Tester | `regex-tester` | 3 | TESTED |
 | Desarrollo (+ Texto) | Comparador de textos | Diff Checker | `diff-checker` — alias: text-diff | 3 | TESTED |
 | Desarrollo (+ Seguridad) | Decodificador JWT | JWT Decoder | `jwt-decoder` — alias: jwt-inspector | 3 | TESTED |
@@ -104,11 +104,11 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | Utilidades | Generador de códigos QR | QR Code Generator | `qr-code-generator` | 3 | TESTED |
 | Utilidades | Calculadora de proporciones | Aspect Ratio Calculator | `aspect-ratio-calculator` | 3 | TESTED |
 | Utilidades | Calculadora de porcentajes | Percentage Calculator | `percentage-calculator` | 3 | TESTED |
-| Empresa | Generador de facturas | Invoice Generator | `invoice-generator` | 6 | PLANNED |
-| Empresa | Generador de recibos | Receipt Generator | `receipt-generator` | 6 | PLANNED |
-| Empresa | Informe de gastos | Expense Report Generator | `expense-report-generator` | 6 | PLANNED |
-| Empresa | Calculadora de margen | Profit Margin Calculator | `profit-margin-calculator` | 6 | PLANNED |
-| Empresa | Punto de equilibrio | Break-even Calculator | `break-even-calculator` | 6 | PLANNED |
+| Empresa | Generador de facturas | Invoice Generator | `invoice-generator` | 6 | TESTED |
+| Empresa | Generador de recibos | Receipt Generator | `receipt-generator` | 6 | TESTED |
+| Empresa | Informe de gastos | Expense Report Generator | `expense-report-generator` | 6 | TESTED |
+| Empresa | Calculadora de margen | Profit Margin Calculator | `profit-margin-calculator` | 6 | TESTED |
+| Empresa | Punto de equilibrio | Break-even Calculator | `break-even-calculator` | 6 | TESTED |
 | Redes sociales | Creador de imágenes sociales | Social Image Maker | `social-image-maker` | 4 | TESTED |
 | Redes sociales | Imágenes para Instagram | Instagram Image Resizer | `instagram-image-resizer` | 4 | TESTED |
 | Redes sociales | Imágenes para LinkedIn | LinkedIn Image Resizer | `linkedin-image-resizer` | 4 | TESTED |

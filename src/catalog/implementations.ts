@@ -72,7 +72,20 @@ export const toolImplementations: Readonly<Record<string, ToolLoader>> = {
   'pdf-page-rotator': () => import('@/tools/pdf-page-rotator'),
   'pdf-page-reorder': () => import('@/tools/pdf-page-reorder'),
   'pdf-to-images': () => import('@/tools/pdf-to-images'),
-  'images-to-pdf': () => import('@/tools/images-to-pdf'),
+  'images-to-pdf': () => import('@/tools/images-to-pdf'), // Fase 6
+  'csv-viewer': () => import('@/tools/csv-viewer'),
+  'csv-analyzer': () => import('@/tools/csv-analyzer'),
+  'csv-cleaner': () => import('@/tools/csv-cleaner'),
+  'csv-to-json': () => import('@/tools/csv-to-json'),
+  'json-to-csv': () => import('@/tools/json-to-csv'),
+  'json-formatter': () => import('@/tools/json-formatter'),
+  'json-validator': () => import('@/tools/json-validator'),
+  'json-viewer': () => import('@/tools/json-viewer'),
+  'invoice-generator': () => import('@/tools/invoice-generator'),
+  'receipt-generator': () => import('@/tools/receipt-generator'),
+  'expense-report-generator': () => import('@/tools/expense-report-generator'),
+  'profit-margin-calculator': () => import('@/tools/profit-margin-calculator'),
+  'break-even-calculator': () => import('@/tools/break-even-calculator'),
 }
 
 export function getToolLoader(id: string): ToolLoader | undefined {

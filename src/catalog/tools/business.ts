@@ -4,6 +4,7 @@ import { defineTools } from '../define'
 export const businessTools = defineTools([
   {
     id: 'invoice-generator',
+    status: 'TESTED',
     slug: 'invoice-generator',
     name: 'Generador de facturas',
     englishName: 'Invoice Generator',
@@ -19,6 +20,7 @@ export const businessTools = defineTools([
   },
   {
     id: 'receipt-generator',
+    status: 'TESTED',
     slug: 'receipt-generator',
     name: 'Generador de recibos',
     englishName: 'Receipt Generator',
@@ -33,6 +35,7 @@ export const businessTools = defineTools([
   },
   {
     id: 'expense-report-generator',
+    status: 'TESTED',
     slug: 'expense-report-generator',
     name: 'Informe de gastos',
     englishName: 'Expense Report Generator',
@@ -47,6 +50,7 @@ export const businessTools = defineTools([
   },
   {
     id: 'profit-margin-calculator',
+    status: 'TESTED',
     slug: 'profit-margin-calculator',
     name: 'Calculadora de margen',
     englishName: 'Profit Margin Calculator',
@@ -60,6 +64,7 @@ export const businessTools = defineTools([
   },
   {
     id: 'break-even-calculator',
+    status: 'TESTED',
     slug: 'break-even-calculator',
     name: 'Punto de equilibrio',
     englishName: 'Break-even Calculator',
