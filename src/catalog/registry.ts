@@ -91,4 +91,10 @@ export const catalogStats = {
   total: tools.length,
   runnable: tools.filter(isRunnable).length,
   categories: categories.length,
+  /** Porcentaje de herramientas disponibles que procesan todo en el navegador. */
+  localShare: Math.round(
+    (tools.filter((t) => isRunnable(t) && t.local).length /
+      Math.max(1, tools.filter(isRunnable).length)) *
+      100,
+  ),
 }

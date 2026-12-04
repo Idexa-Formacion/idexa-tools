@@ -4,7 +4,36 @@ Los cambios relevantes se documentan aquí. Formato inspirado en Keep a Changelo
 
 ## [Unreleased]
 
-Nada todavía. Siguiente: Fase 3 (primer grupo funcional de herramientas).
+Nada todavía. Siguiente: Fase 8 (optimización).
+
+## [0.2.0] — 2026-12-04
+
+Fases 3 a 7 completadas: las 82 herramientas del catálogo son funcionales y están en estado `TESTED`. No desplegado.
+
+### Added
+- **Fase 3 (37):** texto, desarrollo, seguridad local, utilidades, diseño y contador para redes sociales.
+- **Fase 4 (16):** imágenes (compresión, conversión, redimensionado, recorte, rotación, optimización, metadatos, eliminación de EXIF), ZIP, inspección de archivos e imágenes para redes sociales.
+- **Fase 5 (9):** visor, unir, dividir, comprimir (sin pérdida o fuerte), extraer, rotar, reordenar, PDF a imágenes e imágenes a PDF.
+- **Fase 6 (13):** CSV (visor, analizador, limpiador, conversiones), JSON (formateador, validador, visor) y documentos y calculadoras de empresa (facturas, recibos, gastos, margen, punto de equilibrio).
+- **Fase 7 (6):** inspector y recorte de audio, metadatos y fotogramas de vídeo, vídeo a GIF y fotogramas de GIF.
+- Kit común de herramientas (`src/components/tool-kit/`) y módulos compartidos (`src/tools/_shared/`): campos, copiar, descargar, lotes de imágenes, pipeline de imagen en Web Worker, utilidades PDF, CSV, audio, vídeo y GIF.
+- `sitemap.xml` generado desde el catálogo en cada build (97 URL).
+- 318 tests unitarios/integración (montaje de las 82 herramientas incluido) y 290 E2E con fixtures reales (JPG, PNG, WEBP, GIF, ZIP, PDF normal/cifrado/dañado, CSV Windows-1252, JSON, MP4, WebM, WAV, MP3).
+
+### Changed
+- Dashboard: cifras «herramientas / categorías / % en tu navegador»; se elimina la sección «Disponibles ahora» (todas lo están).
+- Catálogo: el filtro de disponibilidad se oculta cuando no hay herramientas planificadas.
+- Página de herramienta: herramienta a ancho completo y ficha técnica debajo.
+- Privacidad: documentadas las librerías locales de PDF, el enlace externo opcional a OpenStreetMap y la opción de recordar los datos del emisor en facturas.
+
+### Fixed
+- Estado conservado al cambiar de herramienta (`ToolRunner` con `key`).
+- PDF truncados aceptados por pdf-lib; renders concurrentes de pdf.js; signo menos no representable en PDF generados.
+- Test E2E de favoritos inestable.
+
+### Notes
+- FFmpeg.wasm evaluado y descartado (tamaño y requisitos de aislamiento); multimedia con APIs nativas.
+- Compatibilidad dependiente del navegador (AVIF, códecs de vídeo/audio) detectada en tiempo de ejecución y avisada en pantalla.
 
 ## [0.1.0] — 2026-12-04
 

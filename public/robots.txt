@@ -3,3 +3,5 @@ Allow: /
 Disallow: /settings
 Disallow: /recent
 Disallow: /favorites
+
+Sitemap: https://tools.idexaformacion.com/sitemap.xml

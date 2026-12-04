@@ -42,7 +42,7 @@ export function ToolCard({ tool, meta, className }: ToolCardProps) {
       </div>
       <div className="text-muted-foreground flex items-center justify-between gap-2 text-[11px]">
         <span className="truncate">{meta ?? getCategory(tool.category).name}</span>
-        <StatusBadge status={tool.status} />
+        {!runnable && <StatusBadge status={tool.status} />}
       </div>
     </article>
   )

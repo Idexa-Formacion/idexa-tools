@@ -1,6 +1,6 @@
 # Arquitectura — Idexatools
 
-> Estado: implementada para las Fases 1 y 2 (v0.1.0, 2026-12-04).
+> Estado: implementada para las Fases 1 a 7 (v0.2.0, 2026-12-04). 82 herramientas funcionales.
 
 ## Objetivo
 
@@ -23,9 +23,25 @@ Aplicación web estática (SPA) modular de herramientas online, con procesamient
 | Tests | Vitest + Testing Library + fake-indexeddb; Playwright + @axe-core/playwright | Unitarios, integración, E2E y accesibilidad automatizada |
 | Calidad | ESLint 9 (typescript-eslint strict, react-hooks, jsx-a11y) + Prettier | ESLint 9 porque `eslint-plugin-jsx-a11y` aún no soporta ESLint 10 |
 
-Descartado por ahora: fuentes web (se usa la pila tipográfica del sistema: cero peticiones y privacidad), Fuse.js (el motor propio basta), Comlink/Web Workers y librerías de procesamiento (se incorporarán con la primera herramienta que las necesite, bajo demanda).
+Descartado: fuentes web (pila tipográfica del sistema: cero peticiones y privacidad), Fuse.js (el motor propio basta), Comlink (los dos Workers usan `postMessage` directo) y **FFmpeg.wasm** (≈ 30 MB de núcleo WebAssembly y aislamiento cross-origin en su versión multihilo; las APIs nativas cubren las 6 herramientas multimedia).
 
-Dependencias de producción: licencias MIT, Apache-2.0 o ISC. Desarrollo: además MPL-2.0 (`@axe-core/playwright`, solo en pruebas, no se distribuye). `npm audit`: 0 vulnerabilidades (2026-12-04).
+### Librerías de procesamiento (solo dentro del chunk de la herramienta que las usa)
+
+| Librería | Licencia | Uso |
+|---|---|---|
+| `pdf-lib` | MIT | Unir, dividir, extraer, rotar, reordenar, imágenes a PDF, facturas y recibos |
+| `pdfjs-dist` 6 | Apache-2.0 | Visor, miniaturas, PDF a imágenes, compresión fuerte. Worker, cmaps, fuentes estándar y wasm se copian a `public/vendor/pdfjs` en el build (plugin `pdfjsAssets` en `vite.config.ts`) y se sirven desde el propio origen |
+| `fflate` | MIT | ZIP, PNG8 (deflate) |
+| `papaparse` | MIT | CSV |
+| `exifr` | MIT | Lectura de metadatos de imagen |
+| `gifenc` / `gifuct-js` | MIT | Codificación y decodificación de GIF; cuantización de paleta |
+| `qrcode` | MIT | Códigos QR |
+| `marked` + `dompurify` | MIT / MPL-2.0 o Apache-2.0 | Markdown a HTML saneado |
+| `diff` | BSD-3-Clause | Comparador de textos |
+| `sql-formatter`, `yaml` | MIT, ISC | Formateadores |
+| `@scure/bip39` | MIT | Lista de palabras para frases de paso |
+
+Dependencias de producción: licencias MIT, Apache-2.0, ISC, BSD-3-Clause y MPL-2.0/Apache-2.0 (DOMPurify, se elige Apache-2.0). Desarrollo: además MPL-2.0 (`@axe-core/playwright`, solo en pruebas, no se distribuye). `npm audit`: 0 vulnerabilidades (2026-12-04).
 
 ## Arquitectura lógica
 
@@ -53,7 +69,16 @@ src/
 │   ├── feedback/             ThemeProvider (+ Toaster), ErrorBoundary, RouteError
 │   └── ui/                   Button, Badge, Kbd, Switch, EmptyState, Spinner, Section
 ├── pages/                    Dashboard, ToolsPage, CategoryPage, ToolPage, FavoritesPage, RecentPage, SettingsPage, PrivacyPage, NotFoundPage
-└── tools/<id>/               IMPLEMENTACIONES (un chunk por herramienta)
+├── components/tool-kit/      Piezas comunes de herramienta: Field/Select/Range/Checkbox/Segmented, CopyButton, Panel, StatGrid, OutputField, LoadTextButton
+├── lib/                      download, random (criptográfico sin sesgo), encoding, textFile, filePicker, useObjectUrl, useRecordOnce
+└── tools/
+    ├── _shared/              Módulos compartidos entre herramientas (no se cargan en el dashboard)
+    │   ├── image*.ts, image.worker.ts, ImageBatch, png8, metadata-strip, social-presets, CanvasComposer
+    │   ├── pdf.ts (pdf-lib), pdfjs.ts (render cancelable), PdfPageGrid, PageTool, PdfDrop
+    │   ├── csv.ts, json-check.ts, CsvInput, DataTable, money.ts, pdf-doc.ts
+    │   └── audio.ts (WAV), mp4.ts, video.ts, gif.ts, Waveform
+    ├── __tests__/            Tests por fase + smoke de montaje de todas las herramientas
+    └── <id>/                 IMPLEMENTACIONES (un chunk por herramienta)
 ```
 
 ## Contrato de herramienta
@@ -76,6 +101,14 @@ La lógica pura vive junto al componente (p. ej. `analyze.ts`) y se prueba por s
 
 `ToolRunner` crea los componentes `lazy()` una sola vez a nivel de módulo, los envuelve en `Suspense` y `ErrorBoundary` propios, entrega los archivos traspasados y conecta `onRun` con el historial. `ToolPage` decide entre `ToolRunner` y el aviso honesto de «todavía no disponible».
 
+## Procesamiento local
+
+- **Imágenes:** `processImage` envía el trabajo a un Web Worker (`image.worker.ts`) con `createImageBitmap` + `OffscreenCanvas`; si el navegador no los ofrece, el mismo pipeline (`image-pipeline.ts`) corre en el hilo principal. El soporte de codificación (WEBP, AVIF) se detecta en tiempo de ejecución (`useEncodeSupport`) y las opciones no soportadas se desactivan con aviso. PNG8 con paleta: cuantización `gifenc` + deflate `fflate`. La eliminación de metadatos JPEG/PNG/WEBP es **sin recodificar** (se eliminan segmentos/chunks) y conserva la orientación EXIF con un APP1 mínimo.
+- **PDF:** edición con `pdf-lib` (carga validada: un PDF sin páginas o con catálogo ilegible se rechaza); render con pdf.js en su propio worker, con render cancelable sobre canvas fuera de pantalla para evitar carreras. Texto de documentos generados saneado a WinAnsi (`safeText`).
+- **Regex:** ejecución en un Worker dedicado que se termina a los 1,5 s (protección frente a backtracking catastrófico).
+- **Multimedia:** decodificación con Web Audio / elementos `<video>`; WAV codificado a mano; parser de cajas MP4 propio para metadatos; GIF compuesto con `gifenc`.
+- **Salida:** todo se descarga como `Blob` con `URL.createObjectURL`, revocado tras usarse (`downloadBlob`, `useObjectUrl`).
+
 ## Flujo Universal Drop
 
 1. Entrada: arrastrar/soltar, selector de archivos, Cmd/Ctrl+V (evento `paste`) o botón «Pegar imagen» (Async Clipboard API, solo si existe).
@@ -91,6 +124,7 @@ La lógica pura vive junto al componente (p. ej. `analyze.ts`) y se prueba por s
 | Ajustes | `localStorage` `idexatools:settings` | tema, historial activado |
 | Favoritos | IndexedDB `idexatools/state` clave `favorites` | lista de ids |
 | Historial | IndexedDB `idexatools/state` clave `history` | `{ toolId, usedAt, count }`, máx. 50 |
+| Datos del emisor de facturas | `localStorage`, solo si el usuario marca «Recordar» | datos del emisor; se borran desmarcando la opción al generar |
 | Archivos | memoria | nunca se persisten |
 
 Si IndexedDB no está disponible, los datos viven en memoria durante la sesión.
@@ -98,7 +132,7 @@ Si IndexedDB no está disponible, los datos viven en memoria durante la sesión.
 ## Rendimiento
 
 - Code splitting por ruta (`React.lazy`) y por herramienta (`implementations.ts`).
-- Vendors separados en chunks cacheables (`react`, `router`, `ui-vendor`). Carga inicial ≈ 155 kB gzip de JS + 8 kB de CSS; el dashboard no carga ninguna librería de procesamiento.
+- Vendors separados en chunks cacheables (`react`, `router`, `ui-vendor`). Carga inicial del dashboard ≈ 173 kB gzip de JS; no incluye ninguna librería de procesamiento (verificado en el build: pdf, csv, sql, yaml, etc. van en chunks separados).
 - La detección de archivos lee como máximo 4 KB por archivo.
 
 ## Accesibilidad
@@ -107,7 +141,7 @@ Objetivo WCAG 2.2 AA. Enlace «Saltar al contenido», foco visible global, `aria
 
 ## SEO
 
-`useDocumentMeta` fija por página título, descripción, canonical bajo `https://tools.idexaformacion.com`, Open Graph y `robots`. Se marcan `noindex` las rutas personales (favoritos, recientes, ajustes), las herramientas no disponibles y los 404. `robots.txt` incluido. Pendiente (Fase 8): sitemap generado desde el catálogo (el script `scripts/catalog-table.mjs` ya demuestra cómo leer el catálogo en Node) y prerender si se necesita.
+`useDocumentMeta` fija por página título, descripción, canonical bajo `https://tools.idexaformacion.com`, Open Graph y `robots`. Se marcan `noindex` las rutas personales (favoritos, recientes, ajustes), las herramientas no disponibles y los 404. `robots.txt` incluido con referencia al sitemap. `scripts/generate-sitemap.mjs` genera `dist/sitemap.xml` desde el catálogo en cada `npm run build` (inicio, catálogo, privacidad, 12 categorías y 82 herramientas: 97 URL). Pendiente (Fase 8): datos estructurados y prerender si se necesita.
 
 ## Decisiones adoptadas (registro)
 
@@ -122,6 +156,11 @@ Objetivo WCAG 2.2 AA. Enlace «Saltar al contenido», foco visible global, `aria
 | D7 | Identidad provisional con la paleta de la guía de navegación de IDEXA (morado #9850A8, lavanda #D0ACD6, amarillo #F4B030, pizarra #3F4E5B, rojo #E23350) e isotipo original | Pendiente de validación de marca |
 | D8 | Sin selector de idioma visible | instruction.md §5.1: «cuando esté habilitado» (Fase 8) |
 | D9 | Contacto corporativo: enlace a idexaformacion.com | No hay email de contacto confirmado; no se inventa |
+| D10 | FFmpeg.wasm descartado; multimedia con APIs nativas + `gifenc`/`gifuct-js` | Coste de descarga y requisitos COOP/COEP desproporcionados para 6 herramientas |
+| D11 | Recorte de audio exporta WAV | Codificar MP3/AAC requeriría códecs WASM pesados; WAV es universal y sin pérdida |
+| D12 | «Comprimir PDF» ofrece modo sin pérdida y modo fuerte (rasterizado) claramente explicado | pdf-lib no recomprime imágenes internas; el usuario decide el compromiso |
+| D13 | Kit de herramienta y módulos `_shared` comunes | Evitar componentes duplicados entre 82 herramientas |
+| D14 | Sitemap adelantado de la Fase 8 | Coste mínimo y deriva directamente del catálogo |
 
 ## Investigación de referencia (Jellykit)
 

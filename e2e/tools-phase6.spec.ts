@@ -119,15 +119,13 @@ test.describe('Fase 6 · datos y empresa', () => {
 
   test('informe de gastos: importar CSV y exportar', async ({ page }) => {
     await page.goto('/tools/expense-report-generator')
-    await page
-      .getByTestId('text-file-input')
-      .setInputFiles({
-        name: 'g.csv',
-        mimeType: 'text/csv',
-        buffer: Buffer.from(
-          'Fecha;Concepto;Categoría;Importe\n2026-11-03;Tren;Desplazamiento;48,60\n2026-11-03;Comida;Manutención;12,40\n',
-        ),
-      })
+    await page.getByTestId('text-file-input').setInputFiles({
+      name: 'g.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(
+        'Fecha;Concepto;Categoría;Importe\n2026-11-03;Tren;Desplazamiento;48,60\n2026-11-03;Comida;Manutención;12,40\n',
+      ),
+    })
     await expect(page.getByTestId('expense-row')).toHaveCount(2)
     await expect(page.getByTestId('expense-total')).toHaveText(/61,00/)
     const out = await clickAndDownload(page, () =>

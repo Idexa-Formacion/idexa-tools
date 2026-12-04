@@ -2,7 +2,7 @@
 
 ## Estado general
 
-**Fase actual:** Fases 0, 1 y 2 completadas (v0.1.0, 2026-12-04). Siguiente: **Fase 3 — Primer grupo funcional** (no iniciada).
+**Fase actual:** Fases 0 a 7 completadas (v0.2.0, 2026-12-04): las 82 herramientas del catálogo son funcionales y están probadas. Siguiente: **Fase 8 — Optimización** (no iniciada).
 **Dominio objetivo:** `https://tools.idexaformacion.com` (no desplegado).
 
 Los estados se actualizan con evidencia de implementación y pruebas. No se marcan tareas como completadas por haber generado únicamente interfaces visuales.
@@ -65,61 +65,79 @@ Los estados se actualizan con evidencia de implementación y pruebas. No se marc
 - Chunk inicial de 529 kB → vendors separados en chunks cacheables.
 - ESLint 10 incompatible con `eslint-plugin-jsx-a11y` → ESLint 9.
 
-## Fase 3 — Primer grupo funcional (siguiente)
+## Fase 3 — Primer grupo funcional ✅ (37 herramientas)
 
-- [ ] Herramientas de texto.
-- [ ] Herramientas de desarrollo.
-- [ ] Herramientas de seguridad local (Web Crypto).
-- [ ] Utilidades básicas.
-- [ ] Diseño de baja complejidad (color, contraste, sombras…).
+- [x] Texto (8): contador de palabras, contador de caracteres, limpiador, editor Markdown, vista previa de Markdown, eliminar líneas duplicadas, ordenar líneas, tiempo de lectura.
+- [x] Desarrollo (11): regex (Worker con timeout de 1,5 s), comparador de textos, JWT, Base64, URL, HTML entities, hash (Web Crypto), UUID, timestamp, SQL, YAML.
+- [x] Seguridad (5): contraseñas, frases de paso (lista BIP39), cadenas aleatorias, claves secretas (aleatoriedad criptográfica sin sesgo) y redactor de datos sensibles.
+- [x] Utilidades (5): calculadora, unidades, QR, proporciones, porcentajes.
+- [x] Diseño (7): color, degradados, paletas, sombras, border-radius, contraste WCAG, escala tipográfica. Más el contador para redes sociales.
 
-**Aceptación:** cada herramienta publicada produce resultados correctos y dispone de pruebas de entrada/salida.
+**Evidencia:** `src/tools/__tests__/{text,developer,security,utilities,design}.test.ts`, `e2e/tools-phase3.spec.ts`.
 
-## Fase 4 — Archivos e imágenes
+## Fase 4 — Archivos e imágenes ✅ (16 herramientas)
 
-- [ ] Compresión y conversión de imágenes.
-- [ ] Redimensionado y recorte.
-- [ ] Inspección y eliminación de metadatos.
-- [ ] ZIP creator/extractor.
-- [ ] Imágenes para redes sociales.
-- [ ] Límites de tamaño y gestión de memoria (Web Workers).
+- [x] Imágenes (8): compresor, conversor (JPG/PNG/WEBP/AVIF según soporte del navegador), redimensionar, recortar, rotar, optimizador, visor de metadatos, eliminar EXIF (sin recodificar JPEG/PNG/WEBP y conservando la orientación).
+- [x] Archivos (4): crear ZIP, extraer ZIP (protección frente a zip bombs: 1 GB descomprimido), inspector y metadatos de archivo.
+- [x] Redes sociales (4): creador de imágenes sociales, Instagram, LinkedIn, miniaturas de YouTube.
+- [x] Pipeline en Web Worker con OffscreenCanvas y alternativa en hilo principal; límites de 80 MB por imagen y 100 Mpx.
 
-**Aceptación:** pruebas con archivos válidos, inválidos y grandes dentro de los límites definidos.
+**Evidencia:** `src/tools/__tests__/files-images.test.ts`, `e2e/tools-phase4.spec.ts` (archivos válidos, corruptos, formatos no soportados, lotes).
 
-## Fase 5 — PDF
+## Fase 5 — PDF ✅ (9 herramientas)
 
-- [ ] Visor.
-- [ ] Unión y división.
-- [ ] Extracción, rotación y reordenación.
-- [ ] Conversión a imágenes e imágenes a PDF.
-- [ ] Pruebas con PDF protegidos, dañados y grandes.
+- [x] Visor (pdf.js: zoom, ajustar a ancho, navegación por teclado).
+- [x] Unir, dividir (rangos y grupos), extraer, rotar y reordenar páginas.
+- [x] PDF a imágenes e imágenes a PDF.
+- [x] Comprimir PDF con dos modos: **sin pérdida** (reescritura con object streams, sin metadatos) y **fuerte** (cada página a JPG con calidad ajustable; avisa de que el texto deja de ser seleccionable). Si el resultado no es menor, no descarga nada y lo dice.
+- [x] PDF protegidos (mensaje claro), dañados o truncados (rechazados) y límite de 200 MB.
 
-**Aceptación:** operaciones verificadas y limitaciones documentadas.
+**Evidencia:** `src/tools/__tests__/pdf.test.ts`, `e2e/tools-phase5.spec.ts` con fixtures cifrado y dañado. Limitación: no se descifran PDF protegidos; el modo sin pérdida no recomprime imágenes internas.
 
-## Fase 6 — Data y Business
+## Fase 6 — Data y Business ✅ (13 herramientas)
 
-- [ ] CSV viewer/analyzer/cleaner.
-- [ ] Conversión CSV/JSON y herramientas JSON.
-- [ ] Generadores de documentos.
-- [ ] Calculadoras empresariales.
+- [x] Datos (8): visor, analizador y limpiador de CSV (UTF-8 con alternativa Windows-1252), CSV→JSON, JSON→CSV, formateador, validador (línea y columna del error) y visor en árbol de JSON.
+- [x] Empresa (5): facturas (IVA/IRPF, importe en letras, PDF), recibos, informe de gastos, margen y punto de equilibrio.
 
-**Aceptación:** resultados reproducibles y casos límite cubiertos.
+**Evidencia:** `src/tools/__tests__/data-business.test.ts`, `e2e/tools-phase6.spec.ts` (totales verificados dentro del PDF generado).
 
-## Fase 7 — Multimedia
+## Fase 7 — Multimedia ✅ (6 herramientas)
 
-- [ ] Inspección y recorte de audio.
-- [ ] Extracción de fotogramas.
-- [ ] GIF.
-- [ ] Evaluar FFmpeg.wasm.
-- [ ] Medir memoria y tiempos.
+- [x] Inspector de audio y metadatos de vídeo (parser MP4 propio + APIs nativas).
+- [x] Recortar audio (exporta WAV, con forma de onda).
+- [x] Extraer fotogramas de vídeo, vídeo a GIF y extraer fotogramas de GIF.
+- [x] FFmpeg.wasm **evaluado y descartado**: unos 30 MB de núcleo WebAssembly y, en su versión multihilo, aislamiento cross-origin (COOP/COEP). Se usan APIs nativas del navegador + `gifenc`/`gifuct-js` (decenas de kB).
+- [x] Límites: 200 MB audio, 1 GB vídeo; los formatos que el navegador no decodifica muestran un error claro.
 
-**Aceptación:** compatibilidad y costes de descarga transparentes.
+**Evidencia:** `src/tools/__tests__/media.test.ts`, `e2e/tools-phase7.spec.ts` (MP4, WebM, WAV, MP3, GIF).
+
+### Validación conjunta fases 3–7 (2026-12-04)
+
+| Comprobación | Resultado |
+|---|---|
+| Catálogo | 82/82 herramientas `TESTED`; ninguna `PLANNED` |
+| Typecheck + ESLint | 0 errores, 0 avisos |
+| Vitest | 318 superados, 1 omitido (19 archivos) — incluye montaje de las 82 herramientas |
+| Playwright | 290 superados, 1 omitido por diseño (teclado en móvil); escritorio, tablet y móvil; axe WCAG 2.2 AA sin violaciones |
+| Build | OK; `sitemap.xml` con 97 URL generado desde el catálogo |
+| Rendimiento | Dashboard sin librerías de procesamiento; cada herramienta en su propio chunk |
+| `npm audit --omit=dev` | 0 vulnerabilidades |
+
+### Problemas encontrados y resueltos
+
+- Estado de la herramienta conservado al navegar entre herramientas → `ToolRunner` con `key={tool.id}`.
+- pdf-lib aceptaba PDF truncados → validación de páginas al cargar.
+- Renders concurrentes de pdf.js en el mismo canvas → render cancelable sobre canvas fuera de pantalla.
+- Signo menos (U+2212) fuera de WinAnsi en PDF generados → saneado `safeText`.
+- Superposición del recortador oscurecía la página → 4 capas en lugar de `box-shadow`.
+- Test E2E de favoritos inestable → espera explícita de la escritura en IndexedDB.
 
 ## Fase 8 — Optimización
 
 - [ ] Auditoría manual de accesibilidad WCAG 2.2 AA (lector de pantalla).
 - [ ] Optimización de Core Web Vitals.
-- [ ] SEO: sitemap generado desde el catálogo, datos estructurados, prerender si procede.
+- [x] Sitemap generado desde el catálogo en cada build (adelantado).
+- [ ] SEO: datos estructurados, prerender si procede.
 - [ ] PWA, si aporta valor.
 - [ ] Internacionalización y selector de idioma.
 - [ ] Auditoría de seguridad.
@@ -140,7 +158,7 @@ Los estados se actualizan con evidencia de implementación y pruebas. No se marc
 |---|---|---|
 | Identidad visual no validada | Rediseño de tokens y logo | Todo centralizado en `src/styles/index.css` y `Logo.tsx` |
 | Hosting/DNS sin decidir | Retrasa el lanzamiento | App estática portable; requisitos en README |
-| Herramientas pesadas (PDF, vídeo) | Tamaño y memoria | Carga bajo demanda + Web Workers; evaluar coste antes de FFmpeg.wasm |
+| Herramientas pesadas (PDF, vídeo) | Tamaño y memoria | Carga bajo demanda + Web Workers; FFmpeg.wasm descartado; límites por tipo de archivo |
 | Compatibilidad de formatos (AVIF, MOV) | Funciones no disponibles en algunos navegadores | Detección de soporte y avisos en la ficha técnica |
 | Textos legales | Bloquea el lanzamiento | Página de privacidad técnica lista; falta revisión legal |
 

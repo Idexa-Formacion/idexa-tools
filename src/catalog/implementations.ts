@@ -85,7 +85,13 @@ export const toolImplementations: Readonly<Record<string, ToolLoader>> = {
   'receipt-generator': () => import('@/tools/receipt-generator'),
   'expense-report-generator': () => import('@/tools/expense-report-generator'),
   'profit-margin-calculator': () => import('@/tools/profit-margin-calculator'),
-  'break-even-calculator': () => import('@/tools/break-even-calculator'),
+  'break-even-calculator': () => import('@/tools/break-even-calculator'), // Fase 7
+  'audio-inspector': () => import('@/tools/audio-inspector'),
+  'audio-trimmer': () => import('@/tools/audio-trimmer'),
+  'video-frame-extractor': () => import('@/tools/video-frame-extractor'),
+  'video-to-gif': () => import('@/tools/video-to-gif'),
+  'gif-frame-extractor': () => import('@/tools/gif-frame-extractor'),
+  'video-metadata-viewer': () => import('@/tools/video-metadata-viewer'),
 }
 
 export function getToolLoader(id: string): ToolLoader | undefined {

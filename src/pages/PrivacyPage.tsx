@@ -40,6 +40,10 @@ export default function PrivacyPage() {
               IndexedDB. Nunca el contenido ni el nombre de tus archivos. Puedes desactivarlo o
               borrarlo en Ajustes.
             </li>
+            <li>
+              <strong>Datos de emisor de facturas</strong>: solo si marcas «Recordar mis datos» en
+              el generador de facturas, en <code>localStorage</code>. Desmarcarlo los borra.
+            </li>
           </ul>
           <p className="mt-2">No guardamos tus archivos originales ni los resultados.</p>
         </section>
@@ -60,9 +64,14 @@ export default function PrivacyPage() {
               cualquier sitio web.
             </li>
             <li>
-              Algunas herramientas futuras descargarán librerías adicionales (por ejemplo, para PDF)
-              solo al abrirlas. Se descargan desde nuestro propio dominio y procesan los archivos
+              Algunas herramientas descargan librerías adicionales (por ejemplo, PDF.js para los
+              PDF) solo al abrirlas. Se sirven desde nuestro propio dominio y procesan los archivos
               localmente.
+            </li>
+            <li>
+              Ninguna herramienta envía datos a servicios externos. El visor de metadatos de imagen
+              ofrece un enlace opcional a OpenStreetMap para ver la ubicación GPS de una foto: solo
+              se abre si lo pulsas, y entonces las coordenadas viajan a ese sitio externo.
             </li>
             <li>
               Si alguna herramienta necesitara un servicio externo, lo indicaremos claramente y te

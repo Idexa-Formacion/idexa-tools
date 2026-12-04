@@ -4,6 +4,7 @@ import { defineTools } from '../define'
 export const mediaTools = defineTools([
   {
     id: 'audio-inspector',
+    status: 'TESTED',
     slug: 'audio-inspector',
     name: 'Inspector de audio',
     englishName: 'Audio Inspector',
@@ -18,6 +19,7 @@ export const mediaTools = defineTools([
   },
   {
     id: 'audio-trimmer',
+    status: 'TESTED',
     slug: 'audio-trimmer',
     name: 'Recortar audio',
     englishName: 'Audio Trimmer',
@@ -32,6 +34,7 @@ export const mediaTools = defineTools([
   },
   {
     id: 'video-frame-extractor',
+    status: 'TESTED',
     slug: 'video-frame-extractor',
     name: 'Extraer fotogramas de vídeo',
     englishName: 'Video Frame Extractor',
@@ -46,6 +49,7 @@ export const mediaTools = defineTools([
   },
   {
     id: 'video-to-gif',
+    status: 'TESTED',
     slug: 'video-to-gif',
     name: 'Vídeo a GIF',
     englishName: 'Video to GIF',
@@ -56,10 +60,11 @@ export const mediaTools = defineTools([
     outputs: ['gif'],
     icon: Film,
     phase: 7,
-    dependencies: ['Pendiente de evaluar (FFmpeg.wasm u otra)'],
+    dependencies: ['gifenc', 'HTMLVideoElement + Canvas'],
   },
   {
     id: 'gif-frame-extractor',
+    status: 'TESTED',
     slug: 'gif-frame-extractor',
     name: 'Extraer fotogramas de GIF',
     englishName: 'GIF Frame Extractor',
@@ -73,6 +78,7 @@ export const mediaTools = defineTools([
   },
   {
     id: 'video-metadata-viewer',
+    status: 'TESTED',
     slug: 'video-metadata-viewer',
     name: 'Metadatos de vídeo',
     englishName: 'Video Metadata Viewer',

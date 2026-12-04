@@ -490,3 +490,13 @@ Estas decisiones complementan la especificación sin contradecirla. El detalle e
 - **Historial:** se registra al ejecutar una herramienta (`onRun`), no al visitar su página.
 - **Detector de tipo de archivo** adelantado a la Fase 2 por compartir motor con Universal Drop.
 - **Identidad provisional:** paleta de la guía de navegación de IDEXA facilitada por el usuario; isotipo original. Pendiente de validación.
+
+### Fases 3–7 (v0.2.0, 2026-12-04)
+
+- **82/82 herramientas `TESTED`.** Ninguna simulada; cada una con pruebas de entrada/salida y montaje verificado.
+- **Arquitectura ampliada:** kit común `src/components/tool-kit/`, módulos compartidos `src/tools/_shared/` y utilidades `src/lib/`. Ninguno se importa desde el dashboard.
+- **Imágenes en Web Worker** (OffscreenCanvas) con alternativa en hilo principal; eliminación de metadatos sin recodificar.
+- **PDF:** `pdf-lib` para editar y `pdfjs-dist` para visualizar/rasterizar; recursos de pdf.js servidos desde el propio origen (`public/vendor/pdfjs`, generado en build).
+- **Multimedia sin FFmpeg.wasm:** APIs nativas + `gifenc`/`gifuct-js`; el recorte de audio exporta WAV.
+- **Límites por tipo de archivo** y protecciones (zip bomb, regex con timeout, DOMPurify) documentados en `SECURITY.md`.
+- **Sitemap** generado desde el catálogo en cada build (adelantado de la Fase 8).

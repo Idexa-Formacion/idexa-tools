@@ -83,7 +83,25 @@ test('detecta una extensión engañosa', async ({ page }) => {
 
 test('favoritos persisten tras recargar (IndexedDB)', async ({ page }) => {
   await page.goto('/category/seguridad')
-  await page.getByRole('button', { name: 'Añadir Generador de contraseñas a favoritos' }).click()
+  const star = page.getByRole('button', { name: 'Añadir Generador de contraseñas a favoritos' })
+  await star.click()
+  await expect(
+    page.getByRole('button', { name: 'Quitar Generador de contraseñas de favoritos' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+  // La escritura en IndexedDB es asíncrona: se espera a que termine antes de recargar.
+  await page.waitForFunction(async () => {
+    const db = await new Promise<IDBDatabase>((res, rej) => {
+      const r = indexedDB.open('idexatools')
+      r.onsuccess = () => res(r.result)
+      r.onerror = () => rej(r.error)
+    })
+    const raw = await new Promise<unknown>((res) => {
+      const tx = db.transaction('state').objectStore('state').get('favorites')
+      tx.onsuccess = () => res(tx.result)
+    })
+    db.close()
+    return typeof raw === 'string' && raw.includes('password-generator')
+  })
   await page.reload()
   await page.goto('/favorites')
   await expect(page.getByRole('link', { name: 'Generador de contraseñas' })).toBeVisible()

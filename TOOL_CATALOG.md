@@ -18,9 +18,9 @@ En la interfaz, `PLANNED` se muestra como «Próximamente», `IN_PROGRESS` como 
 | Estado | Herramientas |
 |---|---|
 | RELEASED | 0 (no hay despliegue) |
-| TESTED | 76 |
+| TESTED | 82 |
 | IMPLEMENTED / IN_PROGRESS | 0 |
-| PLANNED | 6 |
+| PLANNED | 0 |
 | **Total canónico** | **82** (85 propuestas − 3 duplicidades resueltas) |
 
 ### Duplicidades resueltas (herramienta canónica + enlace cruzado)
@@ -35,9 +35,17 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 
 ### Herramientas verificadas
 
-| Herramienta | Estado | Entrada → salida | Pruebas | Limitaciones | Verificado |
-|---|---|---|---|---|---|
-| Detector de tipo de archivo (`file-type-detector`) | TESTED | Cualquier archivo → informe JSON (copiar/descargar) | `src/features/files/detect.test.ts` (firmas de 17 formatos, texto, BOM, incoherencias, vacíos), `FileTypeDetector.test.tsx`, E2E `e2e/app.spec.ts` | Lee solo los primeros 4 KB; identifica contenedor ZIP pero no distingue DOCX/XLSX internamente; CSV sin extensión se detecta por heurística | 2026-12-04, v0.1.0 |
+Las 82 herramientas están en `TESTED` (v0.2.0, 2026-12-04). Pruebas por bloque:
+
+| Bloque | Herramientas | Pruebas unitarias / integración | E2E | Limitaciones conocidas |
+|---|---|---|---|---|
+| Fase 2 | `file-type-detector` | `src/features/files/detect.test.ts`, `FileTypeDetector.test.tsx` | `e2e/app.spec.ts` | Lee 4 KB; no distingue DOCX/XLSX dentro del ZIP |
+| Fase 3 | Texto, Desarrollo, Seguridad, Utilidades, Diseño, contador social (37) | `src/tools/__tests__/{text,developer,security,utilities,design}.test.ts`, `interaction.test.tsx` | `e2e/tools-phase3.spec.ts` | Regex con límite de 1,5 s; SQL/YAML según las librerías `sql-formatter`/`yaml` |
+| Fase 4 | Imágenes, Archivos, imágenes sociales (16) | `src/tools/__tests__/files-images.test.ts` | `e2e/tools-phase4.spec.ts` | AVIF/WEBP según soporte de codificación del navegador; 80 MB y 100 Mpx por imagen; ZIP hasta 1 GB descomprimido |
+| Fase 5 | PDF + imágenes a PDF (9) | `src/tools/__tests__/pdf.test.ts` | `e2e/tools-phase5.spec.ts` | No se abren PDF con contraseña; 200 MB; el modo fuerte de compresión rasteriza las páginas |
+| Fase 6 | Datos y Empresa (13) | `src/tools/__tests__/data-business.test.ts` | `e2e/tools-phase6.spec.ts` | CSV hasta 100 MB; los documentos generados no sustituyen asesoramiento fiscal |
+| Fase 7 | Multimedia (6) | `src/tools/__tests__/media.test.ts` | `e2e/tools-phase7.spec.ts` | Solo formatos que decodifica el navegador; audio 200 MB, vídeo 1 GB; recorte exporta WAV |
+| Todas | Montaje sin errores de cada herramienta | `src/tools/__tests__/smoke.test.tsx` | Auditorías axe WCAG 2.2 AA en cada spec E2E de fase | — |
 
 ## Inventario completo
 
@@ -119,12 +127,12 @@ También con enlace cruzado: EXIF Remover (+ Seguridad), Hash Generator (+ Segur
 | Seguridad | Cadenas aleatorias | Random String Generator | `random-string-generator` | 3 | TESTED |
 | Seguridad | Generador de claves secretas | Secret Key Generator | `secret-key-generator` | 3 | TESTED |
 | Seguridad | Redactor de datos sensibles | Text Redactor | `text-redactor` | 3 | TESTED |
-| Multimedia | Inspector de audio | Audio Inspector | `audio-inspector` | 7 | PLANNED |
-| Multimedia | Recortar audio | Audio Trimmer | `audio-trimmer` | 7 | PLANNED |
-| Multimedia | Extraer fotogramas de vídeo | Video Frame Extractor | `video-frame-extractor` | 7 | PLANNED |
-| Multimedia | Vídeo a GIF | Video to GIF | `video-to-gif` | 7 | PLANNED |
-| Multimedia | Extraer fotogramas de GIF | GIF Frame Extractor | `gif-frame-extractor` | 7 | PLANNED |
-| Multimedia | Metadatos de vídeo | Video Metadata Viewer | `video-metadata-viewer` | 7 | PLANNED |
+| Multimedia | Inspector de audio | Audio Inspector | `audio-inspector` | 7 | TESTED |
+| Multimedia | Recortar audio | Audio Trimmer | `audio-trimmer` | 7 | TESTED |
+| Multimedia | Extraer fotogramas de vídeo | Video Frame Extractor | `video-frame-extractor` | 7 | TESTED |
+| Multimedia | Vídeo a GIF | Video to GIF | `video-to-gif` | 7 | TESTED |
+| Multimedia | Extraer fotogramas de GIF | GIF Frame Extractor | `gif-frame-extractor` | 7 | TESTED |
+| Multimedia | Metadatos de vídeo | Video Metadata Viewer | `video-metadata-viewer` | 7 | TESTED |
 
 ## Reglas del catálogo
 

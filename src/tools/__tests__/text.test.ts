@@ -94,7 +94,9 @@ describe('líneas', () => {
       removeLineBreaks: false,
       stripHtml: true,
     }
-    expect(cleanText('  <b>Hola</b>   “mundo”\u200B \n\n\n\nfin  ', opts)).toBe('Hola "mundo"\n\nfin')
+    expect(cleanText('  <b>Hola</b>   “mundo”\u200B \n\n\n\nfin  ', opts)).toBe(
+      'Hola "mundo"\n\nfin',
+    )
     expect(cleanText('a\nb', { ...opts, removeLineBreaks: true })).toBe('a b')
     expect(cleanText('   ', opts)).toBe('')
   })

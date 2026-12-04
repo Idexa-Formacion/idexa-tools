@@ -54,7 +54,11 @@ export default function ToolsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Todas las herramientas"
-        description={`${pluralize(catalogStats.total, 'herramienta', 'herramientas')} en el catálogo, ${catalogStats.runnable} ${catalogStats.runnable === 1 ? 'disponible' : 'disponibles'} ya. El resto está planificado y se irá activando por fases.`}
+        description={
+          catalogStats.runnable === catalogStats.total
+            ? `${pluralize(catalogStats.total, 'herramienta', 'herramientas')} en ${catalogStats.categories} categorías. Todas funcionan en tu navegador, sin subir tus archivos.`
+            : `${pluralize(catalogStats.total, 'herramienta', 'herramientas')} en el catálogo, ${catalogStats.runnable} ${catalogStats.runnable === 1 ? 'disponible' : 'disponibles'} ya. El resto está planificado y se irá activando por fases.`
+        }
       />
 
       <div className="space-y-3">
@@ -75,25 +79,27 @@ export default function ToolsPage() {
             className="border-border bg-surface text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-primary/25 h-10 w-full rounded-md border pr-3 pl-9 text-sm shadow-xs outline-none focus-visible:ring-2"
           />
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Disponibilidad">
-          {(
-            [
-              ['all', 'Todas'],
-              ['available', 'Disponibles'],
-              ['upcoming', 'Próximamente'],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={availability === value}
-              onClick={() => update('estado', value === 'all' ? '' : value)}
-              className={cn(chip, chipState(availability === value))}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {catalogStats.runnable < catalogStats.total && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Disponibilidad">
+            {(
+              [
+                ['all', 'Todas'],
+                ['available', 'Disponibles'],
+                ['upcoming', 'Próximamente'],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={availability === value}
+                onClick={() => update('estado', value === 'all' ? '' : value)}
+                className={cn(chip, chipState(availability === value))}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
           <div className="flex gap-2 sm:flex-wrap" role="group" aria-label="Categoría">
             <button

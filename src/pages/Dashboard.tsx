@@ -1,7 +1,7 @@
 import { ArrowRight, Cpu, EyeOff, LayoutGrid, Lock, Search, Star, UserX } from 'lucide-react'
 import { Link } from 'react-router'
 import { categories } from '@/catalog/categories'
-import { catalogStats, getFeaturedTools, getRunnableTools, getToolById } from '@/catalog/registry'
+import { catalogStats, getFeaturedTools, getToolById } from '@/catalog/registry'
 import type { ToolMeta } from '@/catalog/types'
 import { UniversalDrop } from '@/components/drop/UniversalDrop'
 import { CategoryCard } from '@/components/tools/CategoryCard'
@@ -64,7 +64,6 @@ export default function Dashboard() {
     .map((h) => ({ tool: getToolById(h.toolId), count: h.count }))
     .filter((r): r is { tool: ToolMeta; count: number } => !!r.tool)
   const featured = getFeaturedTools()
-  const runnable = getRunnableTools()
 
   return (
     <div className="space-y-12">
@@ -98,14 +97,21 @@ export default function Dashboard() {
             </Button>
           </div>
           <dl className="border-border grid max-w-md grid-cols-3 gap-4 border-t pt-5">
-            {[
-              { label: 'en catálogo', value: catalogStats.total },
-              {
-                label: catalogStats.runnable === 1 ? 'disponible' : 'disponibles',
-                value: catalogStats.runnable,
-              },
-              { label: 'categorías', value: catalogStats.categories },
-            ].map((s) => (
+            {(catalogStats.runnable === catalogStats.total
+              ? [
+                  { label: 'herramientas', value: catalogStats.total },
+                  { label: 'categorías', value: catalogStats.categories },
+                  { label: 'en tu navegador', value: `${catalogStats.localShare} %` },
+                ]
+              : [
+                  { label: 'en catálogo', value: catalogStats.total },
+                  {
+                    label: catalogStats.runnable === 1 ? 'disponible' : 'disponibles',
+                    value: catalogStats.runnable,
+                  },
+                  { label: 'categorías', value: catalogStats.categories },
+                ]
+            ).map((s) => (
               <div key={s.label} className="flex flex-col-reverse">
                 <dt className="text-muted-foreground text-xs">{s.label}</dt>
                 <dd className="text-foreground text-2xl font-semibold tracking-tight tabular-nums">
@@ -160,33 +166,16 @@ export default function Dashboard() {
         </Section>
       )}
 
-      {runnable.length > 0 && (
-        <Section
-          id="disponibles"
-          title="Disponibles ahora"
-          description="Herramientas implementadas y verificadas con pruebas automáticas."
-        >
-          <ToolGrid>
-            {runnable.map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
-            ))}
-          </ToolGrid>
-        </Section>
-      )}
-
       <Section
         id="destacadas"
         title="Destacadas"
-        description="Selección editorial del catálogo. Las marcadas como «Próximamente» están en desarrollo."
+        description="Selección editorial para empezar. Todas funcionan sin instalar nada."
         action={allLink('/tools', 'Catálogo completo')}
       >
         <ToolGrid>
-          {featured
-            .filter((t) => !runnable.includes(t))
-            .slice(0, 12)
-            .map((tool) => (
-              <ToolCard key={tool.id} tool={tool} />
-            ))}
+          {featured.slice(0, 12).map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
         </ToolGrid>
       </Section>
 

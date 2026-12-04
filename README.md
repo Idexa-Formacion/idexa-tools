@@ -4,7 +4,7 @@
 
 - Sitio previsto: https://tools.idexaformacion.com (no desplegado todavía)
 - Idioma inicial: español
-- Versión: 0.1.0 — Fases 1 (Fundamentos) y 2 (Experiencia principal) completadas
+- Versión: 0.2.0 — Fases 1 a 7 completadas: 82 herramientas funcionales y probadas
 
 ## Estado
 
@@ -14,8 +14,10 @@
 | Dashboard, categorías, catálogo, buscador (Cmd/Ctrl+K) | ✅ Funcional y probado |
 | Favoritos e historial persistentes (IndexedDB) | ✅ Funcional y probado |
 | Universal Drop (detección por firma binaria) | ✅ Funcional y probado |
-| Herramientas disponibles | 1 de 82 (`file-type-detector`, estado `TESTED`) |
-| Resto del catálogo | `PLANNED` — se muestran como «Próximamente», sin simular funcionalidad |
+| Herramientas disponibles | **82 de 82** en estado `TESTED` (imágenes, PDF, datos, desarrollo, texto, diseño, archivos, utilidades, empresa, redes sociales, seguridad, multimedia) |
+| Procesamiento | 100 % en el navegador; librerías cargadas solo al abrir cada herramienta |
+| Pruebas | 318 unitarias/integración y 290 E2E (escritorio, tablet, móvil, axe WCAG 2.2 AA) |
+| SEO | `sitemap.xml` generado en el build (97 URL) |
 | Hosting, DNS, dominio | ⏳ Pendiente de decidir y verificar |
 | Identidad visual | ⏳ Provisional, pendiente de validación de marca |
 
