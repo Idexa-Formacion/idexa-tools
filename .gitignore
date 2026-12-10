@@ -10,3 +10,4 @@ test-results
 .DS_Store
 ._*
 public/vendor
+*-ftp.zip
