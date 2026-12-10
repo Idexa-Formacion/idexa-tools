@@ -144,8 +144,9 @@ Los estados se actualizan con evidencia de implementación y pruebas. No se marc
 
 ## Fase 9 — Lanzamiento
 
-- [x] Proveedor: hosting Apache de IDEXA por FTP; `.htaccess` y paquete verificados en Apache local (2026-12-10).
-- [ ] Subida al servidor y comprobación en `tools.idexaformacion.com` (HTTPS, rutas, cabeceras).
+- [x] Proveedor: GitHub Pages con GitHub Actions (CI + despliegue); alternativa FTP/Apache con `.htaccess`. Ambos verificados en local (2026-12-10).
+- [ ] Primer push a `Idexa-Formacion/idexa-tools`, activar Pages (Source: GitHub Actions) y comprobar el despliegue.
+- [ ] Dominio `tools.idexaformacion.com`: CNAME en el DNS y HTTPS en Pages.
 - [ ] Activar HTTPS y cabeceras/CSP (`SECURITY.md`).
 - [ ] Verificar dominio canónico.
 - [ ] Verificar rutas profundas y fallback SPA.

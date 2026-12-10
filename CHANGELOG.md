@@ -5,6 +5,7 @@ Los cambios relevantes se documentan aquí. Formato inspirado en Keep a Changelo
 ## [Unreleased]
 
 ### Added — despliegue
+- `.github/workflows/deploy.yml`: CI (tipos, lint, formato, tests, build, E2E) y publicación en GitHub Pages en cada push a `main`.
 - `public/.htaccess` para Apache: rutas directas, HTTPS, 404 real, MIME `.mjs`/`.wasm`, cabeceras de seguridad y caché.
 - `scripts/postbuild.mjs` (sustituye a `generate-sitemap.mjs`): sitemap, una página de entrada por ruta con título, descripción y canonical propios, y `404.html` con `noindex`.
 - CSP insertada como `<meta>` en el build, con el hash del script inline calculado automáticamente.

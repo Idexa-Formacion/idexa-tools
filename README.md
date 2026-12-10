@@ -18,7 +18,7 @@
 | Procesamiento | 100 % en el navegador; librerías cargadas solo al abrir cada herramienta |
 | Pruebas | 318 unitarias/integración y 290 E2E (escritorio, tablet, móvil, axe WCAG 2.2 AA) |
 | SEO | `sitemap.xml` generado en el build (97 URL) |
-| Hosting | FTP en servidor Apache de IDEXA; paquete y `.htaccess` verificados en local. Publicación en `tools.idexaformacion.com` pendiente de comprobar tras la subida |
+| Hosting | GitHub Pages con GitHub Actions (alternativa: FTP en Apache con `.htaccess`). Pendiente: primer push al repositorio y, para el dominio, el CNAME en el DNS |
 | Identidad visual | ⏳ Provisional, pendiente de validación de marca |
 
 Consulta `ROADMAP.md` y `TOOL_CATALOG.md` para el detalle.
@@ -77,7 +77,23 @@ scripts/            Utilidades (tabla del catálogo)
 
 Cómo añadir una herramienta: ver `CONTRIBUTING.md`.
 
-## Despliegue por FTP (Apache)
+## Despliegue en GitHub Pages (GitHub Actions)
+
+`.github/workflows/deploy.yml`:
+
+| Evento | Qué hace |
+|---|---|
+| Pull request | Tipos, ESLint, Prettier, Vitest, build y E2E de escritorio. No publica |
+| Push a `main` o lanzado a mano | Lo mismo y, si todo pasa, build para Pages y publicación |
+
+Configuración única en GitHub: **Settings › Pages › Build and deployment › Source: GitHub Actions**.
+
+- Sin dominio propio, la web queda en `https://idexa-formacion.github.io/idexa-tools/`. El workflow pasa `BASE_PATH` automáticamente (`actions/configure-pages`).
+- Con dominio propio: en **Settings › Pages › Custom domain** escribir `tools.idexaformacion.com`, crear en el DNS un registro **CNAME** `tools` → `idexa-formacion.github.io` y, tras verificarse, activar **Enforce HTTPS**. El siguiente despliegue se compila para la raíz del dominio sin tocar nada más.
+- GitHub Pages no admite cabeceras propias: la CSP va como `<meta>`; `frame-ancestors`, HSTS con valores propios y el resto de cabeceras de `.htaccess` no se aplican (el `.htaccess` se elimina del artefacto).
+- Simulado en local (2026-12-10) con un servidor que reproduce las reglas de Pages bajo `/idexa-tools/`: rutas directas, 404 real, navegación interna, las 82 herramientas sin errores, visor de PDF y compresión de imagen en worker.
+
+## Alternativa: despliegue por FTP (Apache)
 
 ```bash
 npm install

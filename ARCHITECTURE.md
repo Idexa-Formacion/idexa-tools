@@ -185,7 +185,7 @@ No se ha copiado código, textos, marca ni recursos gráficos.
 
 ## Decisiones pendientes
 
-- Hosting: Apache de IDEXA por FTP (`public/.htaccess`). Ruta base configurable con `BASE_PATH`.
+- Hosting: GitHub Pages desplegado con GitHub Actions (`.github/workflows/deploy.yml`); alternativa Apache por FTP (`public/.htaccess`). Ruta base configurable con `BASE_PATH` (Pages sin dominio propio: `/idexa-tools/`).
 - Validación de identidad visual y logotipo por IDEXA.
 - Política de soporte de navegadores (propuesta: últimas 2 versiones de Chrome, Edge, Firefox, Safari).
 - Límites por herramienta (por defecto 200 MB).
