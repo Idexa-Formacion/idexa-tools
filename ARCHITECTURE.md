@@ -141,7 +141,7 @@ Objetivo WCAG 2.2 AA. Enlace «Saltar al contenido», foco visible global, `aria
 
 ## SEO
 
-`useDocumentMeta` fija por página título, descripción, canonical bajo `https://tools.idexaformacion.com`, Open Graph y `robots`. Se marcan `noindex` las rutas personales (favoritos, recientes, ajustes), las herramientas no disponibles y los 404. `robots.txt` incluido con referencia al sitemap. `scripts/generate-sitemap.mjs` genera `dist/sitemap.xml` desde el catálogo en cada `npm run build` (inicio, catálogo, privacidad, 12 categorías y 82 herramientas: 97 URL). Pendiente (Fase 8): datos estructurados y prerender si se necesita.
+`useDocumentMeta` fija por página título, descripción, canonical bajo `https://tools.idexaformacion.com`, Open Graph y `robots`. Se marcan `noindex` las rutas personales (favoritos, recientes, ajustes), las herramientas no disponibles y los 404. `robots.txt` incluido con referencia al sitemap. `scripts/postbuild.mjs` genera `dist/sitemap.xml`, una página de entrada `.html` por ruta (título, descripción y canonical propios; permiten enlaces directos en hosting estático sin reescrituras) y `404.html`, desde el catálogo en cada `npm run build` (inicio, catálogo, privacidad, 12 categorías y 82 herramientas: 97 URL). Pendiente (Fase 8): datos estructurados y prerender si se necesita.
 
 ## Decisiones adoptadas (registro)
 
@@ -185,7 +185,7 @@ No se ha copiado código, textos, marca ni recursos gráficos.
 
 ## Decisiones pendientes
 
-- Proveedor de hosting y DNS.
+- Hosting: Apache de IDEXA por FTP (`public/.htaccess`). Ruta base configurable con `BASE_PATH`.
 - Validación de identidad visual y logotipo por IDEXA.
 - Política de soporte de navegadores (propuesta: últimas 2 versiones de Chrome, Edge, Firefox, Safari).
 - Límites por herramienta (por defecto 200 MB).

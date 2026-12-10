@@ -144,7 +144,8 @@ Los estados se actualizan con evidencia de implementación y pruebas. No se marc
 
 ## Fase 9 — Lanzamiento
 
-- [ ] Elegir proveedor; configurar hosting y DNS.
+- [x] Proveedor: hosting Apache de IDEXA por FTP; `.htaccess` y paquete verificados en Apache local (2026-12-10).
+- [ ] Subida al servidor y comprobación en `tools.idexaformacion.com` (HTTPS, rutas, cabeceras).
 - [ ] Activar HTTPS y cabeceras/CSP (`SECURITY.md`).
 - [ ] Verificar dominio canónico.
 - [ ] Verificar rutas profundas y fallback SPA.

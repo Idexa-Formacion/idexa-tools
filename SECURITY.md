@@ -90,6 +90,7 @@ Notas:
 - `wasm-unsafe-eval` es necesario para los decodificadores WebAssembly de pdf.js (imágenes JPX/JBIG2 dentro de PDF). No habilita `eval` de JavaScript.
 - `media-src blob:` permite previsualizar audio y vídeo cargados localmente.
 - Los Workers (imagen, regex, pdf.js) se sirven como archivos del propio origen; `worker-src blob:` se mantiene por compatibilidad de pdf.js y puede retirarse si las pruebas en el proveedor lo confirman.
+- **Implementado (2026-12-10):** la CSP va como `<meta>` en el HTML de producción (plugin `cspMeta` en `vite.config.ts`, hash calculado en build, `connect-src` incluye `blob:` y `data:` para descargas generadas). El resto de cabeceras y `frame-ancestors 'none'` las pone `public/.htaccess`. HSTS sin `preload` de momento. Validada en Apache local con las 82 herramientas.
 - **Validar la CSP en un entorno de preproducción** con las herramientas PDF, imagen y multimedia antes de activarla en modo estricto (empezar con `Content-Security-Policy-Report-Only`).
 - Validar `preload` de HSTS solo cuando el dominio esté estable en HTTPS.
 

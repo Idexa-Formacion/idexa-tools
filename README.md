@@ -18,7 +18,7 @@
 | Procesamiento | 100 % en el navegador; librerías cargadas solo al abrir cada herramienta |
 | Pruebas | 318 unitarias/integración y 290 E2E (escritorio, tablet, móvil, axe WCAG 2.2 AA) |
 | SEO | `sitemap.xml` generado en el build (97 URL) |
-| Hosting, DNS, dominio | ⏳ Pendiente de decidir y verificar |
+| Hosting | FTP en servidor Apache de IDEXA; paquete y `.htaccess` verificados en local. Publicación en `tools.idexaformacion.com` pendiente de comprobar tras la subida |
 | Identidad visual | ⏳ Provisional, pendiente de validación de marca |
 
 Consulta `ROADMAP.md` y `TOOL_CATALOG.md` para el detalle.
@@ -77,17 +77,22 @@ scripts/            Utilidades (tabla del catálogo)
 
 Cómo añadir una herramienta: ver `CONTRIBUTING.md`.
 
-## Despliegue (pendiente)
+## Despliegue por FTP (Apache)
 
-El proveedor no está decidido. Requisitos para cualquier hosting estático:
+```bash
+npm install
+npm run build        # genera dist/ (incluye .htaccess, sitemap y una página por ruta)
+```
 
-1. Build: `npm ci && npm run build`; publicar `dist/`.
-2. **Fallback SPA**: toda ruta desconocida debe servir `index.html` (p. ej. `/tools/file-type-detector` al refrescar).
-3. HTTPS obligatorio con redirección desde HTTP; dominio canónico `tools.idexaformacion.com`.
-4. Cabeceras de seguridad y CSP: ver `SECURITY.md`.
-5. Caché: `assets/*` (con hash) `Cache-Control: public, max-age=31536000, immutable`; `index.html` sin caché.
+1. Sube **el contenido** de `dist/` (no la carpeta) a la raíz del subdominio `tools.idexaformacion.com`, incluido el archivo oculto `.htaccess`.
+2. Sube primero `assets/` y `vendor/` y por último los `.html`: así nadie carga una página que apunte a archivos aún no subidos.
+3. En cada versión nueva puedes borrar los archivos antiguos de `assets/` después de subir los nuevos (los nombres llevan hash).
 
-No se han hecho cambios de DNS ni de producción. Los registros DNS se documentarán cuando se elija proveedor.
+`.htaccess` (requiere `mod_rewrite`): enlaces directos a cada ruta sin 404, redirección a HTTPS, 404 real para rutas inexistentes, tipos MIME de `.mjs`/`.wasm` (imprescindibles para el visor de PDF), cabeceras de seguridad y caché larga para `assets/`. La CSP va como `<meta>` en el HTML; `frame-ancestors` va como cabecera.
+
+Verificado en Apache 2.4 local (2026-12-10): rutas, 404, HTTPS, MIME, cabeceras, las 82 herramientas sin errores de consola ni bloqueos de CSP y E2E de imágenes, PDF y multimedia.
+
+Para publicar bajo una subcarpeta (p. ej. `/idexa-tools/`): `BASE_PATH=/idexa-tools/ npm run build` (el `.htaccess` asume la raíz del dominio).
 
 ## Documentación
 

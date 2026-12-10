@@ -34,5 +34,7 @@ export const routes = [
 ]
 
 export function createRouter() {
-  return createBrowserRouter(routes)
+  // En GitHub Pages sin dominio propio la app vive bajo /idexa-tools/ (ver BASE_PATH en vite.config.ts).
+  const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+  return createBrowserRouter(routes, { basename })
 }
